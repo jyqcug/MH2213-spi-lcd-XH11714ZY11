@@ -7,6 +7,7 @@
 "..\obj\user_pwm.o"
 "..\obj\user_led.o"
 "..\obj\user_timer.o"
+"..\obj\user_dmx512.o"
 "..\obj\delay.o"
 "..\obj\core_cm3.o"
 "..\obj\startup_mh2203.o"

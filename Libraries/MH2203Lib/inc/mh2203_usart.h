@@ -143,8 +143,8 @@ typedef struct
   * @{
   */ 
   
-#define USART_Mode_Rx                        ((uint16_t)0x0004)
-#define USART_Mode_Tx                        ((uint16_t)0x0008)
+#define USART_Mode_Rx                        ((uint16_t)0x0004)//接收使能 
+#define USART_Mode_Tx                        ((uint16_t)0x0008)//发送缓冲区空中断使能（当发送TXE置1时）
 #define IS_USART_MODE(MODE) ((((MODE) & (uint16_t)0xFFF3) == 0x00) && ((MODE) != (uint16_t)0x00))
 /**
   * @}

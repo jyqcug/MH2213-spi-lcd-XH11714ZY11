@@ -46,15 +46,15 @@ typedef enum
   * @brief  Configuration Mode enumeration  
   */
 
-typedef enum
-{ GPIO_Mode_AIN = 0x0,
-  GPIO_Mode_IN_FLOATING = 0x04,
-  GPIO_Mode_IPD = 0x28,
-  GPIO_Mode_IPU = 0x48,
-  GPIO_Mode_Out_OD = 0x14,
-  GPIO_Mode_Out_PP = 0x10,
-  GPIO_Mode_AF_OD = 0x1C,
-  GPIO_Mode_AF_PP = 0x18
+typedef enum                     //MODE  //CNF 
+{ GPIO_Mode_AIN = 0x0,           //0000  //00  00 //模拟输入
+  GPIO_Mode_IN_FLOATING = 0x04,  //0000   //01  00//浮空输入
+  GPIO_Mode_IPD = 0x28,          //0010   //10  00//下拉输入
+  GPIO_Mode_IPU = 0x48,          //0100   //10  00//上拉输入
+  GPIO_Mode_Out_OD = 0x14,       //0001   //01  00//通用开漏
+  GPIO_Mode_Out_PP = 0x10,       //0001   //00  00//通用推挽输出
+  GPIO_Mode_AF_OD = 0x1C,        //0001   //11  00//复用开漏输出
+  GPIO_Mode_AF_PP = 0x18         //0001   //10  00//复用推挽输出
 }GPIOMode_TypeDef;
 
 #define IS_GPIO_MODE(MODE) (((MODE) == GPIO_Mode_AIN) || ((MODE) == GPIO_Mode_IN_FLOATING) || \

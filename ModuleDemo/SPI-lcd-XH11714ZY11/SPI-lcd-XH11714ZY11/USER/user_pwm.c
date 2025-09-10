@@ -76,21 +76,27 @@ void TIM_Configuration(void)
 	TIM_OCInitStructure.TIM_OCMode = TIM_OCMode_PWM2;
 	TIM_OCInitStructure.TIM_OutputState = TIM_OutputState_Enable;    
 	TIM_OCInitStructure.TIM_OutputNState = TIM_OutputNState_Enable;    
-	TIM_OCInitStructure.TIM_Pulse = 999/2;
+	TIM_OCInitStructure.TIM_Pulse = 999/5;
 	TIM_OCInitStructure.TIM_OCPolarity = TIM_OCPolarity_Low;
 	TIM_OCInitStructure.TIM_OCNPolarity = TIM_OCNPolarity_Low;
 	TIM_OCInitStructure.TIM_OCIdleState = TIM_OCIdleState_Set; 
 	TIM_OCInitStructure.TIM_OCNIdleState = TIM_OCIdleState_Reset;
 	//---------------
 	TIM_OC1Init(TIM3, &TIM_OCInitStructure); //初始化TIM3 Channel1 PWM模式	
+	TIM_OCInitStructure.TIM_Pulse = 999/2;
 	TIM_OC2Init(TIM3, &TIM_OCInitStructure); //初始化TIM3 Channel2 PWM模式	
+	TIM_OCInitStructure.TIM_Pulse = 999/2;
 	TIM_OC3Init(TIM3, &TIM_OCInitStructure); //初始化TIM3 Channel3 PWM模式	
+	TIM_OCInitStructure.TIM_Pulse = 999/2;
 	TIM_OC4Init(TIM3, &TIM_OCInitStructure); //初始化TIM3 Channel4 PWM模式	
 	
 	
+	TIM_OCInitStructure.TIM_Pulse = 999/2;
 	TIM_OC2Init(TIM1, &TIM_OCInitStructure); //初始化TIM1 Channel2 PWM模式	
 	TIM_OC3Init(TIM1, &TIM_OCInitStructure); //初始化TIM1 Channel3 PWM模式	
 	
+	   
+	TIM_OCInitStructure.TIM_Pulse = 999/5;
 	TIM_OC4Init(TIM4, &TIM_OCInitStructure); //初始化TIM4 Channel4 PWM模式	
 	
 	//---------------------------------------
@@ -116,6 +122,10 @@ void TIM_Configuration(void)
 	TIM_Cmd(TIM4, DISABLE);  //使能TIMx ENABLE 	关闭TIMx DISABLE	
 	TIM_CtrlPWMOutputs(TIM4, ENABLE);    //高级定时器主意打开 
 	
+	
+	TIM_Cmd(TIM1, ENABLE);
+	TIM_Cmd(TIM3, ENABLE);
+	TIM_Cmd(TIM4, ENABLE);//DISABLE
 
 }
 /***************
@@ -197,9 +207,9 @@ void setPLedLight(uint16_t lightValue)
 uint8_t onOff 0/1;0:off,1:on 
 R 在tim4 ch4；LED_  BL P 在tim1 cha2 ch3
 *****************/
-void setRLLedLight(uint16_t lightValue)
+void setRLedLight(uint16_t lightValue)
 {
-	TIM_SetCompare3(TIM4,lightValue);
+	TIM_SetCompare4(TIM4,lightValue);
 }
 
 

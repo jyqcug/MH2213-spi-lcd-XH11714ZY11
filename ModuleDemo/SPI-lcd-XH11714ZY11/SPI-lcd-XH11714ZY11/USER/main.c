@@ -9,6 +9,8 @@
 #include "lv_conf.h"
 #include "ui.h"
 #include "user_timer.h"
+#include "user_dmx512.h"
+#include "user_led.h"
 
 
 
@@ -414,20 +416,30 @@ void ST7796_Write_color(uint16_t color);
 uint32_t i;
 extern uint16_t LCD_X_LENGTH ;
 extern uint16_t LCD_Y_LENGTH ;
+//extern u8 seconds ;
 
-	RCC_ClocksTypeDef clocks;
+RCC_ClocksTypeDef clocks;
 	
+	
+//extern u8 test(float cycle,u8 arryNum);	
 void GPIO_Configuration(void)
 {
+	AFIO->MAPR1 |= AFIO_MAPR_SWJ_CFG_1;//配置swd pb3 pb4 pa15
 	//----GPIOB, GPIO_Pin_3
 	GPIO_InitTypeDef GPIO_InitStructure;
 	
-	RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOA,ENABLE);
+	RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOB | RCC_APB2Periph_GPIOC,ENABLE);
 	
 	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_3; 
 	GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz;
 	GPIO_InitStructure.GPIO_Mode = GPIO_Mode_Out_PP;	
 	GPIO_Init(GPIOB, &GPIO_InitStructure);
+	
+	
+	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_13; 
+	GPIO_Init(GPIOC, &GPIO_InitStructure);
+	
+	
 }	
 	
 /********************************
@@ -437,6 +449,9 @@ void GPIO_Configuration(void)
 *********************************/
 int main(void)
 {
+	u8 time10Tickx;
+	u8 add_dec_flag1=1;
+	u16 tmpCCR1=0;
 	//RCC_ClocksTypeDef clocks;
 	
 	RCC_ClkConfiguration();
@@ -445,7 +460,7 @@ int main(void)
 	UART_Configuration();
 
 	RCC_GetClocksFreq(&clocks);
-	GPIO_Configuration();
+	//GPIO_Configuration();
 	
 	PRINTF_LOG("\n");
 	PRINTF_LOG("SYSCLK: %3.1fMhz, HCLK: %3.1fMhz, PCLK1: %3.1fMhz, PCLK2: %3.1fMhz\n", \
@@ -453,17 +468,85 @@ int main(void)
 	(float)clocks.PCLK1_Frequency/1000000, (float)clocks.PCLK2_Frequency / 1000000);
 	
 	PRINTF_LOG("ST7796 320x480 4Inch Test.\n");
-
+#if 1
 	ST7796_Init();
 	Delay_Ms(1000);
 	LCD_Clear(BLUE);
-	
+	#endif
 	//====LED相关初始化=============
 	TIM_Configuration();
-	TIM10_Configuration();
+	//TIM10_Configuration();
+	TIM2_Configuration();
 	//=====end LED相关初始化========
+	GPIO_Configuration();
+	tmpCCR1=200;
+  test();
+	
+  //-----------------
+  userDmx512UartInit();
+
+
+  
 	while(1)
 	{
+    ledTimerSoftInt();
+		#if 0
+		Delay_Ms(1);
+		if(add_dec_flag1)
+			{
+				if((tmpCCR1 )<850)
+				{
+					tmpCCR1++;
+				}
+				else
+					add_dec_flag1=0;
+				//GPIO_ResetBits(GPIOB, GPIO_Pin_3);
+			}
+			else
+			{
+				if((tmpCCR1 )>0)
+				{
+					tmpCCR1--;
+				}
+				else add_dec_flag1=1;
+				//GPIO_SetBits(GPIOB, GPIO_Pin_3);
+			}
+			//TIM_Cmd(TIM4, DISABLE);//DISABLE
+			TIM4->CCR4 = tmpCCR1;
+			//TIM_Cmd(TIM4, ENABLE);//DISABLE
+			#endif
+			
+//		if(seconds&0x01)
+//		{
+//			GPIO_ResetBits(GPIOA, GPIO_Pin_9);
+//			GPIO_ResetBits(GPIOB, GPIO_Pin_3);
+//		}
+//		else
+//		{
+//			GPIO_SetBits(GPIOA, GPIO_Pin_9);
+//			GPIO_SetBits(GPIOB, GPIO_Pin_3);
+//			
+//		}
+//		time10Tickx++;
+//		if(time10Tickx>200)time10Tickx=0;
+//		if(time10Tickx &0x01 )
+//		{
+//			GPIO_ResetBits(GPIOB, GPIO_Pin_3);
+//		}
+//		else
+//		{
+//			GPIO_SetBits(GPIOB, GPIO_Pin_3);
+//		}
+
+
+//		Delay_Ms(500);
+//		GPIO_ResetBits(GPIOA, GPIO_Pin_9);
+//		GPIO_ResetBits(GPIOB, GPIO_Pin_3);
+//		GPIO_ResetBits(GPIOC, GPIO_Pin_13);
+//		Delay_Ms(500);
+//		GPIO_SetBits(GPIOA, GPIO_Pin_9);
+//		GPIO_SetBits(GPIOB, GPIO_Pin_3);
+//		GPIO_SetBits(GPIOC, GPIO_Pin_13);
 	}
 }
 
@@ -551,7 +634,7 @@ void UART_Configuration(void)
 	GPIO_InitStructure.GPIO_Mode = GPIO_Mode_AF_PP;	
 	GPIO_Init(GPIOA, &GPIO_InitStructure);
 
-	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_10;
+	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_10;//RXD
 	GPIO_InitStructure.GPIO_Mode = GPIO_Mode_IN_FLOATING;
 	GPIO_Init(GPIOA, &GPIO_InitStructure);
 	

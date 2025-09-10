@@ -34,3 +34,4 @@
 ..\obj\user_led.o: ..\..\..\..\Libraries\MH2203Lib\inc\mh2203_wwdg.h
 ..\obj\user_led.o: ..\..\..\..\Libraries\MH2203Lib\inc\mh2203_qspi.h
 ..\obj\user_led.o: ..\..\..\..\Libraries\MH2203Lib\inc\misc.h
+..\obj\user_led.o: user_dmx512.h

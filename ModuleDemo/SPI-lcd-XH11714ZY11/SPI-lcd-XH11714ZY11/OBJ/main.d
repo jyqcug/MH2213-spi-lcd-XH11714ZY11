@@ -168,3 +168,6 @@
 ..\obj\main.o: ..\LVGL_UI\ui.h
 ..\obj\main.o: ..\LVGL_UI\ui_events.h
 ..\obj\main.o: user_timer.h
+..\obj\main.o: user_dmx512.h
+..\obj\main.o: user_led.h
+..\obj\main.o: user_pwm.h

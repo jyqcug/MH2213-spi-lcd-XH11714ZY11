@@ -11,6 +11,9 @@
         "tim3.h": "c",
         "qspi_conf.h": "c",
         "tim2.h": "c",
-        "ui.h": "c"
+        "ui.h": "c",
+        "user_pwm.h": "c",
+        "user_led.h": "c",
+        "user_timer.h": "c"
     }
 }

@@ -9,8 +9,16 @@
 #include "mh2203_tim.h"
 
 
-//D0~D5=PAWBGR
+
+extern u8 seconds ;
+
+//D0~D5=PAWBGR~~~
 void TIM10_Configuration(void);
+void TIM2_Configuration(void);
+void remoterDec(void);//Ôö¼ÓÒ£¿ØÆ÷½âÎö
+
+
+
 
 
 
