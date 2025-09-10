@@ -1,0 +1,1685 @@
+Component: ARM Compiler 5.06 update 6 (build 750) Tool: armlink [4d35ed]
+
+==============================================================================
+
+Section Cross References
+
+    main.o(.text) refers to mh2203_rcc.o(.text) for RCC_APB2PeriphClockCmd
+    main.o(.text) refers to mh2203_gpio.o(.text) for GPIO_Init
+    main.o(.text) refers to mh2203_usart.o(.text) for USART_Init
+    main.o(.text) refers to mh2203_flash.o(.text) for FLASH_SetLatency
+    main.o(.text) refers to delay.o(.text) for Delay_Init
+    main.o(.text) refers to spi_base.o(.text) for Dma_Init
+    main.o(.text) refers to printfa.o(i.__0printf) for __2printf
+    main.o(.text) refers to ffltui.o(.text) for __aeabi_ui2f
+    main.o(.text) refers to fdiv.o(.text) for __aeabi_fdiv
+    main.o(.text) refers to f2d.o(.text) for __aeabi_f2d
+    main.o(.text) refers to user_pwm.o(.text) for TIM_Configuration
+    main.o(.text) refers to user_timer.o(.text) for TIM10_Configuration
+    main.o(.text) refers to main.o(.bss) for clocks
+    main.o(.text) refers to main.o(.conststring) for .conststring
+    main.o(.text) refers to main.o(.constdata) for bluetoothBack_map
+    main.o(.text) refers to main.o(.data) for y_e
+    fonts.o(.data) refers to fonts.o(.constdata) for ASCII8x16_Table
+    spi_base.o(.text) refers to mh2203_rcc.o(.text) for RCC_APB1PeriphClockCmd
+    spi_base.o(.text) refers to mh2203_gpio.o(.text) for GPIO_Init
+    spi_base.o(.text) refers to mh2203_spi.o(.text) for SPI_Init
+    spi_base.o(.text) refers to spi_base.o(.data) for SPI_TEST
+    spi_base.o(.text) refers to spi_base.o(.bss) for lcddev
+    spi_base.o(.text) refers to delay.o(.text) for Delay_Ms
+    spi_base.o(.text) refers to mh2203_dma.o(.text) for DMA_Cmd
+    spi_base.o(.data) refers to fonts.o(.data) for Font8x16
+    mh2203_it.o(.text) refers to mh2203_it.o(.data) for cnt
+    user_pwm.o(.text) refers to mh2203_rcc.o(.text) for RCC_APB1PeriphClockCmd
+    user_pwm.o(.text) refers to mh2203_gpio.o(.text) for GPIO_Init
+    user_pwm.o(.text) refers to mh2203_tim.o(.text) for TIM_TimeBaseInit
+    user_pwm.o(.text) refers to main.o(.bss) for clocks
+    user_led.o(.text) refers to cfrcmple.o(.text) for __aeabi_cfrcmple
+    user_led.o(.text) refers to fmul.o(.text) for __aeabi_fmul
+    user_led.o(.text) refers to fdiv.o(.text) for __aeabi_fdiv
+    user_led.o(.text) refers to ffixui.o(.text) for __aeabi_f2uiz
+    user_led.o(.text) refers to user_pwm.o(.text) for setPLedLight
+    user_led.o(.text) refers to user_led.o(.data) for pwmDutySet
+    user_timer.o(.text) refers to mh2203_rcc.o(.text) for RCC_APB2PeriphClockCmd
+    user_timer.o(.text) refers to mh2203_tim.o(.text) for TIM_TimeBaseInit
+    user_timer.o(.text) refers to misc.o(.text) for NVIC_Init
+    user_timer.o(.text) refers to mh2203_gpio.o(.text) for GPIO_ReadOutputDataBit
+    user_timer.o(.text) refers to main.o(.bss) for clocks
+    delay.o(.text) refers to mh2203_rcc.o(.text) for RCC_GetClocksFreq
+    delay.o(.text) refers to misc.o(.text) for SysTick_CLKSourceConfig
+    delay.o(.text) refers to delay.o(.data) for UsNumber
+    startup_mh2203.o(RESET) refers to startup_mh2203.o(STACK) for __initial_sp
+    startup_mh2203.o(RESET) refers to startup_mh2203.o(.text) for Reset_Handler
+    startup_mh2203.o(RESET) refers to mh2203_it.o(.text) for NMI_Handler
+    startup_mh2203.o(RESET) refers to user_timer.o(.text) for TIM1_UP_TIM10_IRQHandler
+    startup_mh2203.o(.text) refers to system_mh2203.o(.text) for SystemInit
+    startup_mh2203.o(.text) refers to entry.o(.ARM.Collect$$$$00000000) for __main
+    mh2203_usart.o(.text) refers to mh2203_rcc.o(.text) for RCC_APB2PeriphResetCmd
+    mh2203_spi.o(.text) refers to mh2203_rcc.o(.text) for RCC_APB2PeriphResetCmd
+    mh2203_rcc.o(.text) refers to mh2203_rcc.o(.data) for APBAHBPrescTable
+    mh2203_gpio.o(.text) refers to mh2203_rcc.o(.text) for RCC_APB2PeriphResetCmd
+    mh2203_tim.o(.text) refers to mh2203_rcc.o(.text) for RCC_APB2PeriphResetCmd
+    lv_disp.o(.text) refers to lv_hal_disp.o(.text) for lv_disp_get_default
+    lv_disp.o(.text) refers to lv_obj_pos.o(.text) for lv_obj_set_y
+    lv_disp.o(.text) refers to lv_obj_style_gen.o(.text) for lv_obj_set_style_opa
+    lv_disp.o(.text) refers to lv_obj_tree.o(.text) for lv_obj_get_disp
+    lv_disp.o(.text) refers to lv_event.o(.text) for lv_event_send
+    lv_disp.o(.text) refers to lv_obj_style.o(.text) for lv_obj_remove_local_style_prop
+    lv_disp.o(.text) refers to lv_anim.o(.text) for lv_anim_del
+    lv_disp.o(.text) refers to lv_theme.o(.text) for lv_theme_apply
+    lv_disp.o(.text) refers to lv_area.o(.text) for lv_area_set
+    lv_disp.o(.text) refers to lv_refr.o(.text) for _lv_inv_area
+    lv_disp.o(.text) refers to lv_hal_tick.o(.text) for lv_tick_elaps
+    lv_event.o(.text) refers to lv_obj.o(.text) for lv_obj_has_flag
+    lv_event.o(.text) refers to lv_indev.o(.text) for lv_indev_get_act
+    lv_event.o(.text) refers to lv_mem.o(.text) for lv_mem_realloc
+    lv_event.o(.text) refers to lv_event.o(.data) for event_head
+    lv_group.o(.text) refers to lv_ll.o(.text) for _lv_ll_init
+    lv_group.o(.text) refers to lv_hal_indev.o(.text) for lv_indev_get_next
+    lv_group.o(.text) refers to lv_indev.o(.text) for lv_indev_get_type
+    lv_group.o(.text) refers to lv_event.o(.text) for lv_event_send
+    lv_group.o(.text) refers to lv_obj_pos.o(.text) for lv_obj_invalidate
+    lv_group.o(.text) refers to lv_mem.o(.text) for lv_mem_free
+    lv_group.o(.text) refers to lv_obj.o(.text) for lv_obj_get_state
+    lv_group.o(.text) refers to lv_obj_tree.o(.text) for lv_obj_get_parent
+    lv_group.o(.text) refers to lv_gc.o(.bss) for _lv_group_ll
+    lv_group.o(.text) refers to lv_group.o(.data) for default_group
+    lv_indev.o(.text) refers to lv_event.o(.text) for lv_event_send
+    lv_indev.o(.text) refers to lv_obj_style.o(.text) for lv_obj_get_style_prop
+    lv_indev.o(.text) refers to lv_obj_tree.o(.text) for lv_obj_get_parent
+    lv_indev.o(.text) refers to lv_area.o(.text) for lv_point_transform
+    lv_indev.o(.text) refers to lv_indev_scroll.o(.text) for _lv_indev_scroll_throw_handler
+    lv_indev.o(.text) refers to lv_obj.o(.text) for lv_obj_has_flag
+    lv_indev.o(.text) refers to lv_group.o(.text) for lv_group_focus_obj
+    lv_indev.o(.text) refers to lv_indev.o(.data) for indev_obj_act
+    lv_indev.o(.text) refers to lv_obj_pos.o(.text) for lv_obj_transform_point
+    lv_indev.o(.text) refers to lv_disp.o(.text) for lv_disp_get_layer_sys
+    lv_indev.o(.text) refers to lv_hal_tick.o(.text) for lv_tick_get
+    lv_indev.o(.text) refers to lv_obj_class.o(.text) for lv_obj_is_editable
+    lv_indev.o(.text) refers to lv_hal_disp.o(.text) for lv_disp_get_hor_res
+    lv_indev.o(.text) refers to lv_hal_indev.o(.text) for _lv_indev_read
+    lv_indev_scroll.o(.text) refers to lv_obj.o(.text) for lv_obj_has_flag
+    lv_indev_scroll.o(.text) refers to lv_obj_scroll.o(.text) for lv_obj_get_scroll_snap_x
+    lv_indev_scroll.o(.text) refers to lv_indev.o(.text) for lv_indev_get_obj_act
+    lv_indev_scroll.o(.text) refers to lv_obj_tree.o(.text) for lv_obj_get_child_cnt
+    lv_indev_scroll.o(.text) refers to lv_area.o(.text) for lv_area_set
+    lv_indev_scroll.o(.text) refers to lv_event.o(.text) for lv_event_send
+    lv_indev_scroll.o(.text) refers to lv_obj_style.o(.text) for lv_obj_get_style_prop
+    lv_obj.o(.text) refers to lv_style.o(.text) for lv_style_prop_get_default
+    lv_obj.o(.text) refers to lv_mem.o(.text) for lv_mem_init
+    lv_obj.o(.text) refers to lv_timer.o(.text) for _lv_timer_core_init
+    lv_obj.o(.text) refers to lv_fs.o(.text) for _lv_fs_init
+    lv_obj.o(.text) refers to lv_anim.o(.text) for _lv_anim_core_init
+    lv_obj.o(.text) refers to lv_group.o(.text) for _lv_group_init
+    lv_obj.o(.text) refers to lv_draw.o(.text) for lv_draw_init
+    lv_obj.o(.text) refers to lv_obj_style.o(.text) for _lv_obj_style_init
+    lv_obj.o(.text) refers to lv_ll.o(.text) for _lv_ll_init
+    lv_obj.o(.text) refers to lv_refr.o(.text) for _lv_refr_init
+    lv_obj.o(.text) refers to lv_img_decoder.o(.text) for _lv_img_decoder_init
+    lv_obj.o(.text) refers to lv_extra.o(.text) for lv_extra_init
+    lv_obj.o(.text) refers to lv_port_disp_template.o(.text) for lv_port_disp_init
+    lv_obj.o(.text) refers to lv_gc.o(.text) for _lv_gc_clear_roots
+    lv_obj.o(.text) refers to lv_hal_disp.o(.text) for lv_disp_set_default
+    lv_obj.o(.text) refers to lv_obj_class.o(.text) for lv_obj_class_create_obj
+    lv_obj.o(.text) refers to lv_obj_pos.o(.text) for lv_obj_is_layout_positioned
+    lv_obj.o(.text) refers to lv_obj_tree.o(.text) for lv_obj_get_parent
+    lv_obj.o(.text) refers to lv_obj_scroll.o(.text) for lv_obj_get_scrollbar_area
+    lv_obj.o(.text) refers to lv_obj.o(.data) for lv_initialized
+    lv_obj.o(.text) refers to lv_gc.o(.bss) for _lv_disp_ll
+    lv_obj.o(.text) refers to lv_obj.o(.constdata) for lv_obj_class
+    lv_obj.o(.text) refers to lv_obj_draw.o(.text) for lv_obj_refresh_ext_draw_size
+    lv_obj.o(.text) refers to lv_event.o(.text) for _lv_event_mark_deleted
+    lv_obj.o(.text) refers to lv_draw_rect.o(.text) for lv_draw_rect_dsc_init
+    lv_obj.o(.text) refers to lv_area.o(.text) for lv_area_get_size
+    lv_obj.o(.text) refers to lv_draw_mask.o(.text) for lv_draw_mask_radius_init
+    lv_obj.o(.text) refers to lv_indev.o(.text) for lv_indev_get_scroll_obj
+    lv_obj.o(.constdata) refers to lv_obj.o(.text) for lv_obj_constructor
+    lv_obj_class.o(.text) refers to lv_mem.o(.text) for lv_mem_alloc
+    lv_obj_class.o(.text) refers to lv_hal_disp.o(.text) for lv_disp_get_default
+    lv_obj_class.o(.text) refers to lv_obj.o(.text) for lv_obj_allocate_spec_attr
+    lv_obj_class.o(.text) refers to lv_obj_pos.o(.text) for lv_obj_mark_layout_as_dirty
+    lv_obj_class.o(.text) refers to lv_obj_style.o(.text) for lv_obj_enable_style_refresh
+    lv_obj_class.o(.text) refers to lv_theme.o(.text) for lv_theme_apply
+    lv_obj_class.o(.text) refers to lv_group.o(.text) for lv_group_get_default
+    lv_obj_class.o(.text) refers to lv_obj_tree.o(.text) for lv_obj_get_parent
+    lv_obj_class.o(.text) refers to lv_event.o(.text) for lv_event_send
+    lv_obj_draw.o(.text) refers to lv_obj_style.o(.text) for lv_obj_get_style_prop
+    lv_obj_draw.o(.text) refers to lv_mem.o(.text) for lv_memcpy
+    lv_obj_draw.o(.text) refers to lv_draw_img.o(.text) for lv_img_src_get_type
+    lv_obj_draw.o(.text) refers to lv_event.o(.text) for lv_event_send
+    lv_obj_draw.o(.text) refers to lv_obj_pos.o(.text) for lv_obj_invalidate
+    lv_obj_draw.o(.text) refers to lv_obj.o(.text) for lv_obj_allocate_spec_attr
+    lv_obj_pos.o(.text) refers to lv_obj_style.o(.text) for lv_obj_get_local_style_prop
+    lv_obj_pos.o(.text) refers to lv_obj_style_gen.o(.text) for lv_obj_set_style_y
+    lv_obj_pos.o(.text) refers to lv_area.o(.text) for lv_point_transform
+    lv_obj_pos.o(.text) refers to lv_obj_draw.o(.text) for _lv_obj_get_layer_type
+    lv_obj_pos.o(.text) refers to lv_obj_tree.o(.text) for lv_obj_get_parent
+    lv_obj_pos.o(.text) refers to lv_obj.o(.text) for lv_obj_has_flag
+    lv_obj_pos.o(.text) refers to lv_disp.o(.text) for lv_disp_get_scr_act
+    lv_obj_pos.o(.text) refers to lv_refr.o(.text) for _lv_inv_area
+    lv_obj_pos.o(.text) refers to lv_event.o(.text) for lv_event_send
+    lv_obj_pos.o(.text) refers to lv_obj_scroll.o(.text) for lv_obj_scroll_to_y
+    lv_obj_pos.o(.text) refers to lv_obj_pos.o(.constdata) for .constdata
+    lv_obj_pos.o(.text) refers to lv_timer.o(.text) for lv_timer_resume
+    lv_obj_pos.o(.text) refers to lv_mem.o(.text) for lv_mem_realloc
+    lv_obj_pos.o(.text) refers to lv_obj_pos.o(.data) for layout_cnt
+    lv_obj_pos.o(.text) refers to lv_gc.o(.data) for _lv_layout_list
+    lv_obj_scroll.o(.text) refers to lv_obj.o(.text) for lv_obj_allocate_spec_attr
+    lv_obj_scroll.o(.text) refers to lv_obj_pos.o(.text) for lv_obj_invalidate
+    lv_obj_scroll.o(.text) refers to lv_obj_tree.o(.text) for lv_obj_get_child_cnt
+    lv_obj_scroll.o(.text) refers to lv_event.o(.text) for lv_event_send
+    lv_obj_scroll.o(.text) refers to lv_anim.o(.text) for lv_anim_get
+    lv_obj_scroll.o(.text) refers to lv_hal_disp.o(.text) for lv_disp_get_hor_res
+    lv_obj_scroll.o(.text) refers to lv_hal_indev.o(.text) for lv_indev_get_next
+    lv_obj_scroll.o(.text) refers to lv_indev.o(.text) for lv_indev_get_scroll_obj
+    lv_obj_scroll.o(.text) refers to lv_indev_scroll.o(.text) for lv_indev_scroll_get_snap_dist
+    lv_obj_scroll.o(.text) refers to lv_area.o(.text) for lv_area_set
+    lv_obj_scroll.o(.text) refers to lv_obj_style.o(.text) for lv_obj_get_style_prop
+    lv_obj_style.o(.text) refers to lv_style.o(.text) for _lv_style_get_prop_group
+    lv_obj_style.o(.text) refers to lv_obj_tree.o(.text) for lv_obj_get_parent
+    lv_obj_style.o(.text) refers to lv_ll.o(.text) for _lv_ll_init
+    lv_obj_style.o(.text) refers to lv_obj_pos.o(.text) for lv_obj_invalidate
+    lv_obj_style.o(.text) refers to lv_event.o(.text) for lv_event_send
+    lv_obj_style.o(.text) refers to lv_obj.o(.text) for lv_obj_allocate_spec_attr
+    lv_obj_style.o(.text) refers to lv_obj_draw.o(.text) for lv_obj_refresh_ext_draw_size
+    lv_obj_style.o(.text) refers to lv_anim.o(.text) for lv_anim_del
+    lv_obj_style.o(.text) refers to lv_mem.o(.text) for lv_mem_free
+    lv_obj_style.o(.text) refers to lv_gc.o(.bss) for _lv_obj_style_trans_ll
+    lv_obj_style.o(.text) refers to lv_obj_style.o(.data) for style_refr
+    lv_obj_style.o(.text) refers to lv_hal_disp.o(.text) for lv_disp_get_next
+    lv_obj_style.o(.text) refers to lv_obj_style_gen.o(.text) for lv_obj_set_style_opa
+    lv_obj_style_gen.o(.text) refers to lv_obj_style.o(.text) for lv_obj_set_local_style_prop
+    lv_obj_tree.o(.text) refers to lv_ll.o(.text) for _lv_ll_get_head
+    lv_obj_tree.o(.text) refers to lv_event.o(.text) for lv_event_send
+    lv_obj_tree.o(.text) refers to lv_obj.o(.text) for lv_obj_get_group
+    lv_obj_tree.o(.text) refers to lv_hal_indev.o(.text) for lv_indev_get_next
+    lv_obj_tree.o(.text) refers to lv_indev.o(.text) for lv_indev_reset
+    lv_obj_tree.o(.text) refers to lv_obj_class.o(.text) for _lv_obj_destruct
+    lv_obj_tree.o(.text) refers to lv_mem.o(.text) for lv_mem_realloc
+    lv_obj_tree.o(.text) refers to lv_obj_pos.o(.text) for lv_obj_invalidate
+    lv_obj_tree.o(.text) refers to lv_obj_scroll.o(.text) for lv_obj_scrollbar_invalidate
+    lv_obj_tree.o(.text) refers to lv_anim.o(.text) for lv_anim_init
+    lv_obj_tree.o(.text) refers to lv_async.o(.text) for lv_async_call
+    lv_obj_tree.o(.text) refers to lv_gc.o(.bss) for _lv_disp_ll
+    lv_obj_tree.o(.text) refers to lv_group.o(.text) for lv_group_swap_obj
+    lv_obj_tree.o(.text) refers to lv_hal_disp.o(.text) for lv_disp_get_next
+    lv_refr.o(.text) refers to lv_hal_disp.o(.text) for lv_disp_get_draw_buf
+    lv_refr.o(.text) refers to lv_mem.o(.text) for lv_mem_buf_get
+    lv_refr.o(.text) refers to lv_obj_pos.o(.text) for lv_obj_get_coords
+    lv_refr.o(.text) refers to lv_obj_draw.o(.text) for _lv_obj_get_ext_draw_size
+    lv_refr.o(.text) refers to lv_area.o(.text) for lv_area_increase
+    lv_refr.o(.text) refers to lv_obj.o(.text) for lv_obj_has_flag
+    lv_refr.o(.text) refers to lv_event.o(.text) for lv_event_send
+    lv_refr.o(.text) refers to lv_obj_tree.o(.text) for lv_obj_get_child_cnt
+    lv_refr.o(.text) refers to lv_refr.o(.data) for disp_refr
+    lv_refr.o(.text) refers to lv_draw_layer.o(.text) for lv_draw_layer_adjust
+    lv_refr.o(.text) refers to lv_obj_style.o(.text) for lv_obj_get_style_prop
+    lv_refr.o(.text) refers to lv_draw_img.o(.text) for lv_draw_img_dsc_init
+    lv_refr.o(.text) refers to lv_disp.o(.text) for lv_disp_get_scr_act
+    lv_refr.o(.text) refers to lv_draw_rect.o(.text) for lv_draw_rect_dsc_init
+    lv_refr.o(.text) refers to lv_img_decoder.o(.text) for lv_img_decoder_get_info
+    lv_refr.o(.text) refers to lv_ll.o(.text) for _lv_ll_is_empty
+    lv_refr.o(.text) refers to memseta.o(.text) for __aeabi_memclr4
+    lv_refr.o(.text) refers to lv_hal_tick.o(.text) for lv_tick_get
+    lv_refr.o(.text) refers to lv_timer.o(.text) for lv_timer_pause
+    lv_refr.o(.text) refers to lv_font_fmt_txt.o(.text) for _lv_font_clean_up_fmt_txt
+    lv_refr.o(.text) refers to lv_draw_mask.o(.text) for _lv_draw_mask_cleanup
+    lv_refr.o(.text) refers to lv_anim.o(.text) for lv_anim_refr_now
+    lv_theme.o(.text) refers to lv_obj_tree.o(.text) for lv_obj_get_disp
+    lv_theme.o(.text) refers to lv_hal_disp.o(.text) for lv_disp_get_default
+    lv_theme.o(.text) refers to lv_disp.o(.text) for lv_disp_get_theme
+    lv_theme.o(.text) refers to lv_obj_style.o(.text) for lv_obj_remove_style
+    lv_theme.o(.text) refers to lv_color.o(.text) for lv_palette_main
+    lv_theme.o(.text) refers to lv_font_montserrat_14.o(.constdata) for lv_font_montserrat_14
+    lv_draw_sw.o(.text) refers to lv_mem.o(.text) for lv_memcpy
+    lv_draw_sw.o(.text) refers to lv_draw_sw_arc.o(.text) for lv_draw_sw_arc
+    lv_draw_sw.o(.text) refers to lv_draw_sw_rect.o(.text) for lv_draw_sw_rect
+    lv_draw_sw.o(.text) refers to lv_draw_sw_letter.o(.text) for lv_draw_sw_letter
+    lv_draw_sw.o(.text) refers to lv_draw_sw_img.o(.text) for lv_draw_sw_img_decoded
+    lv_draw_sw.o(.text) refers to lv_draw_sw_line.o(.text) for lv_draw_sw_line
+    lv_draw_sw.o(.text) refers to lv_draw_sw_polygon.o(.text) for lv_draw_sw_polygon
+    lv_draw_sw.o(.text) refers to lv_draw_sw_transform.o(.text) for lv_draw_sw_transform
+    lv_draw_sw.o(.text) refers to lv_draw_sw_layer.o(.text) for lv_draw_sw_layer_create
+    lv_draw_sw.o(.text) refers to lv_draw_sw_blend.o(.text) for lv_draw_sw_blend_basic
+    lv_draw_sw_arc.o(.text) refers to lv_math.o(.text) for lv_trigo_sin
+    lv_draw_sw_arc.o(.text) refers to lv_area.o(.text) for _lv_area_intersect
+    lv_draw_sw_arc.o(.text) refers to lv_draw_rect.o(.text) for lv_draw_rect
+    lv_draw_sw_arc.o(.text) refers to lv_draw_mask.o(.text) for lv_draw_mask_radius_init
+    lv_draw_sw_blend.o(.text) refers to lv_area.o(.text) for _lv_area_intersect
+    lv_draw_sw_blend.o(.text) refers to lv_mem.o(.text) for lv_memcpy
+    lv_draw_sw_blend.o(.text) refers to lv_color.o(.text) for lv_color_fill
+    lv_draw_sw_blend.o(.text) refers to lv_refr.o(.text) for _lv_refr_get_disp_refreshing
+    lv_draw_sw_gradient.o(.text) refers to lv_mem.o(.text) for lv_memcpy
+    lv_draw_sw_gradient.o(.text) refers to lv_draw_sw_gradient.o(.data) for grad_cache_size
+    lv_draw_sw_gradient.o(.text) refers to lv_gc.o(.data) for _lv_grad_cache_mem
+    lv_draw_sw_img.o(.text) refers to lv_area.o(.text) for lv_area_get_size
+    lv_draw_sw_img.o(.text) refers to lv_mem.o(.text) for lv_memset_ff
+    lv_draw_sw_img.o(.text) refers to lv_draw_mask.o(.text) for lv_draw_mask_is_any
+    lv_draw_sw_img.o(.text) refers to lv_draw_sw_blend.o(.text) for lv_draw_sw_blend
+    lv_draw_sw_img.o(.text) refers to lv_refr.o(.text) for _lv_refr_get_disp_refreshing
+    lv_draw_sw_img.o(.text) refers to lv_hal_disp.o(.text) for lv_disp_get_hor_res
+    lv_draw_sw_img.o(.text) refers to lv_draw_transform.o(.text) for lv_draw_transform
+    lv_draw_sw_layer.o(.text) refers to lv_area.o(.text) for lv_area_get_size
+    lv_draw_sw_layer.o(.text) refers to lv_mem.o(.text) for lv_mem_alloc
+    lv_draw_sw_layer.o(.text) refers to lv_refr.o(.text) for _lv_refr_get_disp_refreshing
+    lv_draw_sw_layer.o(.text) refers to lv_draw_img.o(.text) for lv_draw_img
+    lv_draw_sw_layer.o(.text) refers to lv_draw.o(.text) for lv_draw_wait_for_finish
+    lv_draw_sw_layer.o(.text) refers to lv_img_cache.o(.text) for lv_img_cache_invalidate_src
+    lv_draw_sw_letter.o(.text) refers to lv_mem.o(.text) for lv_memset_00
+    lv_draw_sw_letter.o(.text) refers to lv_refr.o(.text) for _lv_refr_get_disp_refreshing
+    lv_draw_sw_letter.o(.text) refers to lv_hal_disp.o(.text) for lv_disp_get_hor_res
+    lv_draw_sw_letter.o(.text) refers to lv_draw_mask.o(.text) for lv_draw_mask_is_any
+    lv_draw_sw_letter.o(.text) refers to lv_draw_sw_blend.o(.text) for lv_draw_sw_blend
+    lv_draw_sw_letter.o(.text) refers to lv_font.o(.text) for lv_font_get_glyph_dsc
+    lv_draw_sw_letter.o(.text) refers to lv_area.o(.text) for lv_area_set
+    lv_draw_sw_letter.o(.text) refers to lv_draw_rect.o(.text) for lv_draw_rect_dsc_init
+    lv_draw_sw_letter.o(.text) refers to lv_draw_sw_letter.o(.constdata) for _lv_bpp1_opa_table
+    lv_draw_sw_letter.o(.text) refers to lv_draw_sw_letter.o(.data) for prev_opa
+    lv_draw_sw_letter.o(.text) refers to lv_draw_sw_letter.o(.bss) for opa_table
+    lv_draw_sw_line.o(.text) refers to lv_area.o(.text) for _lv_area_intersect
+    lv_draw_sw_line.o(.text) refers to lv_draw_mask.o(.text) for lv_draw_mask_line_points_init
+    lv_draw_sw_line.o(.text) refers to lv_refr.o(.text) for _lv_refr_get_disp_refreshing
+    lv_draw_sw_line.o(.text) refers to lv_hal_disp.o(.text) for lv_disp_get_hor_res
+    lv_draw_sw_line.o(.text) refers to lv_mem.o(.text) for lv_mem_buf_get
+    lv_draw_sw_line.o(.text) refers to lv_draw_sw_blend.o(.text) for lv_draw_sw_blend
+    lv_draw_sw_line.o(.text) refers to lv_draw_sw_line.o(.constdata) for wcorr
+    lv_draw_sw_line.o(.text) refers to lv_draw_rect.o(.text) for lv_draw_rect_dsc_init
+    lv_draw_sw_polygon.o(.text) refers to lv_mem.o(.text) for lv_mem_buf_get
+    lv_draw_sw_polygon.o(.text) refers to lv_area.o(.text) for _lv_area_intersect
+    lv_draw_sw_polygon.o(.text) refers to lv_draw_mask.o(.text) for lv_draw_mask_line_points_init
+    lv_draw_sw_polygon.o(.text) refers to lv_draw_rect.o(.text) for lv_draw_rect
+    lv_draw_sw_polygon.o(.text) refers to lv_draw_sw_polygon.o(.constdata) for .constdata
+    lv_draw_sw_rect.o(.text) refers to lv_mem.o(.text) for lv_memset_00
+    lv_draw_sw_rect.o(.text) refers to lv_draw_sw_blend.o(.text) for lv_draw_sw_blend
+    lv_draw_sw_rect.o(.text) refers to lv_draw_mask.o(.text) for lv_draw_mask_is_any
+    lv_draw_sw_rect.o(.text) refers to lv_area.o(.text) for _lv_area_intersect
+    lv_draw_sw_rect.o(.text) refers to lv_draw_img.o(.text) for lv_img_src_get_type
+    lv_draw_sw_rect.o(.text) refers to lv_txt.o(.text) for lv_txt_get_size
+    lv_draw_sw_rect.o(.text) refers to lv_draw_label.o(.text) for lv_draw_label_dsc_init
+    lv_draw_sw_rect.o(.text) refers to lv_img_decoder.o(.text) for lv_img_decoder_get_info
+    lv_draw_sw_rect.o(.text) refers to memseta.o(.text) for __aeabi_memclr4
+    lv_draw_sw_rect.o(.text) refers to lv_draw_sw_gradient.o(.text) for lv_gradient_get
+    lv_draw_sw_transform.o(.text) refers to lv_refr.o(.text) for _lv_refr_get_disp_refreshing
+    lv_draw_sw_transform.o(.text) refers to lv_mem.o(.text) for lv_memset_ff
+    lv_draw_sw_transform.o(.text) refers to lv_math.o(.text) for lv_trigo_sin
+    lv_draw_arc.o(.text) refers to lv_mem.o(.text) for lv_memset_00
+    lv_draw_arc.o(.text) refers to lv_math.o(.text) for lv_trigo_sin
+    lv_draw_img.o(.text) refers to lv_mem.o(.text) for lv_memset_00
+    lv_draw_img.o(.text) refers to lv_draw_rect.o(.text) for lv_draw_rect_dsc_init
+    lv_draw_img.o(.text) refers to lv_draw_label.o(.text) for lv_draw_label_dsc_init
+    lv_draw_img.o(.text) refers to lv_img_decoder.o(.text) for lv_img_decoder_close
+    lv_draw_img.o(.text) refers to lv_img_cache.o(.text) for _lv_img_cache_open
+    lv_draw_img.o(.text) refers to lv_img_buf.o(.text) for _lv_img_buf_get_transformed_area
+    lv_draw_img.o(.text) refers to lv_area.o(.text) for _lv_area_intersect
+    lv_draw_label.o(.text) refers to lv_mem.o(.text) for lv_memset_00
+    lv_draw_label.o(.text) refers to lv_color.o(.text) for lv_palette_main
+    lv_draw_label.o(.text) refers to memmovea.o(.text) for __aeabi_memcpy4
+    lv_draw_label.o(.text) refers to lv_area.o(.text) for _lv_area_intersect
+    lv_draw_label.o(.text) refers to lv_txt.o(.text) for lv_txt_get_size
+    lv_draw_label.o(.text) refers to lv_draw_line.o(.text) for lv_draw_line_dsc_init
+    lv_draw_label.o(.text) refers to lv_font_montserrat_14.o(.constdata) for lv_font_montserrat_14
+    lv_draw_label.o(.text) refers to lv_draw_rect.o(.text) for lv_draw_rect_dsc_init
+    lv_draw_label.o(.text) refers to lv_font.o(.text) for lv_font_get_glyph_width
+    lv_draw_label.o(.text) refers to lv_txt.o(.data) for _lv_txt_encoded_get_char_id
+    lv_draw_layer.o(.text) refers to lv_mem.o(.text) for lv_mem_alloc
+    lv_draw_layer.o(.text) refers to lv_refr.o(.text) for _lv_refr_get_disp_refreshing
+    lv_draw_layer.o(.text) refers to lv_draw.o(.text) for lv_draw_wait_for_finish
+    lv_draw_line.o(.text) refers to lv_mem.o(.text) for lv_memset_00
+    lv_draw_mask.o(.text) refers to lv_mem.o(.text) for lv_mem_free
+    lv_draw_mask.o(.text) refers to lv_area.o(.text) for _lv_area_is_out
+    lv_draw_mask.o(.text) refers to lv_gc.o(.bss) for _lv_draw_mask_list
+    lv_draw_mask.o(.text) refers to lv_math.o(.text) for lv_trigo_sin
+    lv_draw_rect.o(.text) refers to lv_mem.o(.text) for lv_memset_00
+    lv_draw_rect.o(.text) refers to lv_font_montserrat_14.o(.constdata) for lv_font_montserrat_14
+    lv_img_buf.o(.text) refers to lv_draw_img.o(.text) for lv_img_cf_get_px_size
+    lv_img_buf.o(.text) refers to lv_mem.o(.text) for lv_mem_alloc
+    lv_img_buf.o(.text) refers to lv_area.o(.text) for lv_point_transform
+    lv_img_cache.o(.text) refers to lv_hal_tick.o(.text) for lv_tick_get
+    lv_img_cache.o(.text) refers to lv_img_decoder.o(.text) for lv_img_decoder_open
+    lv_img_cache.o(.text) refers to lv_mem.o(.text) for lv_memset_00
+    lv_img_cache.o(.text) refers to lv_gc.o(.bss) for _lv_img_cache_single
+    lv_img_decoder.o(.text) refers to lv_fs.o(.text) for lv_fs_close
+    lv_img_decoder.o(.text) refers to lv_mem.o(.text) for lv_mem_free
+    lv_img_decoder.o(.text) refers to lv_draw_img.o(.text) for lv_img_cf_get_px_size
+    lv_img_decoder.o(.text) refers to strcmp.o(.text) for strcmp
+    lv_img_decoder.o(.text) refers to lv_ll.o(.text) for _lv_ll_ins_head
+    lv_img_decoder.o(.text) refers to strlen.o(.text) for strlen
+    lv_img_decoder.o(.text) refers to strcpy.o(.text) for strcpy
+    lv_img_decoder.o(.text) refers to lv_gc.o(.bss) for _lv_img_decoder_ll
+    lv_flex.o(.text) refers to lv_obj_pos.o(.text) for lv_obj_get_content_width
+    lv_flex.o(.text) refers to lv_obj_tree.o(.text) for lv_obj_get_child
+    lv_flex.o(.text) refers to lv_obj.o(.text) for lv_obj_has_flag_any
+    lv_flex.o(.text) refers to lv_event.o(.text) for lv_event_send
+    lv_flex.o(.text) refers to lv_obj_style.o(.text) for lv_obj_get_style_prop
+    lv_flex.o(.text) refers to lv_area.o(.text) for lv_area_set_width
+    lv_flex.o(.text) refers to lv_mem.o(.text) for lv_mem_buf_get
+    lv_flex.o(.text) refers to lv_obj_scroll.o(.text) for lv_obj_get_scroll_y
+    lv_flex.o(.text) refers to lv_flex.o(.data) for LV_STYLE_FLEX_FLOW
+    lv_flex.o(.text) refers to lv_style.o(.text) for lv_style_register_prop
+    lv_flex.o(.text) refers to lv_obj_style_gen.o(.text) for lv_obj_set_style_layout
+    lv_grid.o(.text) refers to lv_obj_style.o(.text) for lv_obj_get_style_prop
+    lv_grid.o(.text) refers to lv_mem.o(.text) for lv_mem_buf_release
+    lv_grid.o(.text) refers to lv_obj.o(.text) for lv_obj_has_flag_any
+    lv_grid.o(.text) refers to lv_obj_pos.o(.text) for lv_obj_get_width
+    lv_grid.o(.text) refers to lv_area.o(.text) for lv_area_set_width
+    lv_grid.o(.text) refers to lv_event.o(.text) for lv_event_send
+    lv_grid.o(.text) refers to lv_obj_tree.o(.text) for lv_obj_get_parent
+    lv_grid.o(.text) refers to lv_grid.o(.data) for LV_STYLE_GRID_COLUMN_DSC_ARRAY
+    lv_grid.o(.text) refers to lv_obj_scroll.o(.text) for lv_obj_get_scroll_x
+    lv_grid.o(.text) refers to lv_style.o(.text) for lv_style_register_prop
+    lv_grid.o(.text) refers to lv_obj_style_gen.o(.text) for lv_obj_set_style_layout
+    qrcodegen.o(.text) refers to memmovea.o(.text) for __aeabi_memmove
+    qrcodegen.o(.text) refers to qrcodegen.o(.constdata) for table
+    qrcodegen.o(.text) refers to memseta.o(.text) for __aeabi_memclr
+    qrcodegen.o(.text) refers to strlen.o(.text) for strlen
+    qrcodegen.o(.text) refers to strchr.o(.text) for strchr
+    qrcodegen.o(.text) refers to qrcodegen.o(.data) for ALPHANUMERIC_CHARSET
+    qrcodegen.o(.data) refers to qrcodegen.o(.conststring) for .conststring
+    lv_theme_basic.o(.text) refers to lv_style.o(.text) for lv_style_reset
+    lv_theme_basic.o(.text) refers to lv_style_gen.o(.text) for lv_style_set_bg_opa
+    lv_theme_basic.o(.text) refers to lv_color.o(.text) for lv_palette_main
+    lv_theme_basic.o(.text) refers to lv_obj_tree.o(.text) for lv_obj_get_parent
+    lv_theme_basic.o(.text) refers to lv_obj_style.o(.text) for lv_obj_add_style
+    lv_theme_basic.o(.text) refers to lv_obj.o(.text) for lv_obj_check_type
+    lv_theme_basic.o(.text) refers to lv_theme_basic.o(.data) for inited
+    lv_theme_basic.o(.text) refers to lv_gc.o(.data) for _lv_theme_basic_styles
+    lv_theme_basic.o(.text) refers to lv_obj.o(.constdata) for lv_obj_class
+    lv_theme_basic.o(.text) refers to lv_tabview.o(.constdata) for lv_tabview_class
+    lv_theme_basic.o(.text) refers to lv_win.o(.constdata) for lv_win_class
+    lv_theme_basic.o(.text) refers to lv_btn.o(.constdata) for lv_btn_class
+    lv_theme_basic.o(.text) refers to lv_btnmatrix.o(.constdata) for lv_btnmatrix_class
+    lv_theme_basic.o(.text) refers to lv_msgbox.o(.constdata) for lv_msgbox_class
+    lv_theme_basic.o(.text) refers to lv_bar.o(.constdata) for lv_bar_class
+    lv_theme_basic.o(.text) refers to lv_slider.o(.constdata) for lv_slider_class
+    lv_theme_basic.o(.text) refers to lv_table.o(.constdata) for lv_table_class
+    lv_theme_basic.o(.text) refers to lv_checkbox.o(.constdata) for lv_checkbox_class
+    lv_theme_basic.o(.text) refers to lv_switch.o(.constdata) for lv_switch_class
+    lv_theme_basic.o(.text) refers to lv_chart.o(.constdata) for lv_chart_class
+    lv_theme_basic.o(.text) refers to lv_roller.o(.constdata) for lv_roller_class
+    lv_theme_basic.o(.text) refers to lv_dropdown.o(.constdata) for lv_dropdown_class
+    lv_theme_basic.o(.text) refers to lv_arc.o(.constdata) for lv_arc_class
+    lv_theme_basic.o(.text) refers to lv_spinner.o(.constdata) for lv_spinner_class
+    lv_theme_basic.o(.text) refers to lv_colorwheel.o(.constdata) for lv_colorwheel_class
+    lv_theme_basic.o(.text) refers to lv_meter.o(.constdata) for lv_meter_class
+    lv_theme_basic.o(.text) refers to lv_textarea.o(.constdata) for lv_textarea_class
+    lv_theme_basic.o(.text) refers to lv_mem.o(.text) for lv_mem_alloc
+    lv_theme_basic.o(.text) refers to lv_disp.o(.text) for lv_disp_get_theme
+    lv_theme_basic.o(.text) refers to lv_calendar.o(.constdata) for lv_calendar_class
+    lv_theme_basic.o(.text) refers to lv_keyboard.o(.constdata) for lv_keyboard_class
+    lv_theme_basic.o(.text) refers to lv_list.o(.constdata) for lv_list_class
+    lv_theme_basic.o(.text) refers to lv_spinbox.o(.constdata) for lv_spinbox_class
+    lv_theme_basic.o(.text) refers to lv_tileview.o(.constdata) for lv_tileview_class
+    lv_theme_basic.o(.text) refers to lv_led.o(.constdata) for lv_led_class
+    lv_theme_basic.o(.text) refers to lv_theme_basic.o(.bss) for theme
+    lv_theme_basic.o(.text) refers to lv_font_montserrat_14.o(.constdata) for lv_font_montserrat_14
+    lv_theme_default.o(.text) refers to lv_style_gen.o(.text) for lv_style_set_pad_left
+    lv_theme_default.o(.text) refers to lv_hal_disp.o(.text) for lv_disp_get_dpi
+    lv_theme_default.o(.text) refers to lv_color.o(.text) for lv_color_darken
+    lv_theme_default.o(.text) refers to lv_style.o(.text) for lv_style_reset
+    lv_theme_default.o(.text) refers to lv_theme_default.o(.bss) for theme
+    lv_theme_default.o(.text) refers to lv_theme_default.o(.data) for inited
+    lv_theme_default.o(.text) refers to lv_anim.o(.text) for lv_anim_path_linear
+    lv_theme_default.o(.text) refers to lv_theme_default.o(.constdata) for trans_props
+    lv_theme_default.o(.text) refers to lv_obj_tree.o(.text) for lv_obj_get_parent
+    lv_theme_default.o(.text) refers to lv_obj_style.o(.text) for lv_obj_add_style
+    lv_theme_default.o(.text) refers to lv_obj.o(.text) for lv_obj_check_type
+    lv_theme_default.o(.text) refers to lv_obj.o(.constdata) for lv_obj_class
+    lv_theme_default.o(.text) refers to lv_tabview.o(.constdata) for lv_tabview_class
+    lv_theme_default.o(.text) refers to lv_win.o(.constdata) for lv_win_class
+    lv_theme_default.o(.text) refers to lv_calendar.o(.constdata) for lv_calendar_class
+    lv_theme_default.o(.text) refers to lv_btn.o(.constdata) for lv_btn_class
+    lv_theme_default.o(.text) refers to lv_menu.o(.constdata) for lv_menu_sidebar_header_cont_class
+    lv_theme_default.o(.text) refers to lv_line.o(.constdata) for lv_line_class
+    lv_theme_default.o(.text) refers to lv_btnmatrix.o(.constdata) for lv_btnmatrix_class
+    lv_theme_default.o(.text) refers to lv_msgbox.o(.constdata) for lv_msgbox_class
+    lv_theme_default.o(.text) refers to lv_bar.o(.constdata) for lv_bar_class
+    lv_theme_default.o(.text) refers to lv_slider.o(.constdata) for lv_slider_class
+    lv_theme_default.o(.text) refers to lv_table.o(.constdata) for lv_table_class
+    lv_theme_default.o(.text) refers to lv_checkbox.o(.constdata) for lv_checkbox_class
+    lv_theme_default.o(.text) refers to lv_switch.o(.constdata) for lv_switch_class
+    lv_theme_default.o(.text) refers to lv_chart.o(.constdata) for lv_chart_class
+    lv_theme_default.o(.text) refers to lv_roller.o(.constdata) for lv_roller_class
+    lv_theme_default.o(.text) refers to lv_dropdown.o(.constdata) for lv_dropdown_class
+    lv_theme_default.o(.text) refers to lv_arc.o(.constdata) for lv_arc_class
+    lv_theme_default.o(.text) refers to lv_spinner.o(.constdata) for lv_spinner_class
+    lv_theme_default.o(.text) refers to lv_meter.o(.constdata) for lv_meter_class
+    lv_theme_default.o(.text) refers to lv_textarea.o(.constdata) for lv_textarea_class
+    lv_theme_default.o(.text) refers to lv_calendar_header_arrow.o(.constdata) for lv_calendar_header_arrow_class
+    lv_theme_default.o(.text) refers to lv_calendar_header_dropdown.o(.constdata) for lv_calendar_header_dropdown_class
+    lv_theme_default.o(.text) refers to lv_keyboard.o(.constdata) for lv_keyboard_class
+    lv_theme_default.o(.text) refers to lv_list.o(.constdata) for lv_list_class
+    lv_theme_default.o(.text) refers to lv_mem.o(.text) for lv_mem_alloc
+    lv_theme_default.o(.text) refers to lv_spinbox.o(.constdata) for lv_spinbox_class
+    lv_theme_default.o(.text) refers to lv_tileview.o(.constdata) for lv_tileview_class
+    lv_theme_default.o(.text) refers to lv_colorwheel.o(.constdata) for lv_colorwheel_class
+    lv_theme_default.o(.text) refers to lv_led.o(.constdata) for lv_led_class
+    lv_theme_default.o(.text) refers to lv_gc.o(.data) for _lv_theme_default_styles
+    lv_theme_default.o(.text) refers to lv_disp.o(.text) for lv_disp_get_theme
+    lv_theme_mono.o(.text) refers to lv_style_gen.o(.text) for lv_style_set_pad_left
+    lv_theme_mono.o(.text) refers to lv_style.o(.text) for lv_style_reset
+    lv_theme_mono.o(.text) refers to lv_theme_mono.o(.data) for inited
+    lv_theme_mono.o(.text) refers to lv_obj_tree.o(.text) for lv_obj_get_parent
+    lv_theme_mono.o(.text) refers to lv_obj_style.o(.text) for lv_obj_add_style
+    lv_theme_mono.o(.text) refers to lv_obj.o(.text) for lv_obj_check_type
+    lv_theme_mono.o(.text) refers to lv_gc.o(.data) for _lv_theme_default_styles
+    lv_theme_mono.o(.text) refers to lv_obj.o(.constdata) for lv_obj_class
+    lv_theme_mono.o(.text) refers to lv_tabview.o(.constdata) for lv_tabview_class
+    lv_theme_mono.o(.text) refers to lv_win.o(.constdata) for lv_win_class
+    lv_theme_mono.o(.text) refers to lv_btn.o(.constdata) for lv_btn_class
+    lv_theme_mono.o(.text) refers to lv_btnmatrix.o(.constdata) for lv_btnmatrix_class
+    lv_theme_mono.o(.text) refers to lv_msgbox.o(.constdata) for lv_msgbox_class
+    lv_theme_mono.o(.text) refers to lv_bar.o(.constdata) for lv_bar_class
+    lv_theme_mono.o(.text) refers to lv_slider.o(.constdata) for lv_slider_class
+    lv_theme_mono.o(.text) refers to lv_table.o(.constdata) for lv_table_class
+    lv_theme_mono.o(.text) refers to lv_checkbox.o(.constdata) for lv_checkbox_class
+    lv_theme_mono.o(.text) refers to lv_switch.o(.constdata) for lv_switch_class
+    lv_theme_mono.o(.text) refers to lv_chart.o(.constdata) for lv_chart_class
+    lv_theme_mono.o(.text) refers to lv_roller.o(.constdata) for lv_roller_class
+    lv_theme_mono.o(.text) refers to lv_dropdown.o(.constdata) for lv_dropdown_class
+    lv_theme_mono.o(.text) refers to lv_arc.o(.constdata) for lv_arc_class
+    lv_theme_mono.o(.text) refers to lv_meter.o(.constdata) for lv_meter_class
+    lv_theme_mono.o(.text) refers to lv_textarea.o(.constdata) for lv_textarea_class
+    lv_theme_mono.o(.text) refers to lv_mem.o(.text) for lv_mem_alloc
+    lv_theme_mono.o(.text) refers to lv_disp.o(.text) for lv_disp_get_theme
+    lv_theme_mono.o(.text) refers to lv_calendar.o(.constdata) for lv_calendar_class
+    lv_theme_mono.o(.text) refers to lv_keyboard.o(.constdata) for lv_keyboard_class
+    lv_theme_mono.o(.text) refers to lv_list.o(.constdata) for lv_list_class
+    lv_theme_mono.o(.text) refers to lv_spinbox.o(.constdata) for lv_spinbox_class
+    lv_theme_mono.o(.text) refers to lv_tileview.o(.constdata) for lv_tileview_class
+    lv_theme_mono.o(.text) refers to lv_led.o(.constdata) for lv_led_class
+    lv_theme_mono.o(.text) refers to lv_theme_mono.o(.bss) for theme
+    lv_theme_mono.o(.text) refers to lv_font_montserrat_14.o(.constdata) for lv_font_montserrat_14
+    lv_animimg.o(.text) refers to lv_obj_class.o(.text) for lv_obj_class_create_obj
+    lv_animimg.o(.text) refers to lv_anim.o(.text) for lv_anim_start
+    lv_animimg.o(.text) refers to lv_img.o(.text) for lv_img_set_src
+    lv_animimg.o(.text) refers to lv_animimg.o(.constdata) for lv_animimg_class
+    lv_animimg.o(.constdata) refers to lv_img.o(.constdata) for lv_img_class
+    lv_animimg.o(.constdata) refers to lv_animimg.o(.text) for lv_animimg_constructor
+    lv_calendar.o(.text) refers to lv_obj_class.o(.text) for lv_obj_class_create_obj
+    lv_calendar.o(.text) refers to lv_obj_pos.o(.text) for lv_obj_invalidate
+    lv_calendar.o(.text) refers to lv_btnmatrix.o(.text) for lv_btnmatrix_clear_btn_ctrl_all
+    lv_calendar.o(.text) refers to lv_printf.o(.text) for lv_snprintf
+    lv_calendar.o(.text) refers to lv_obj_tree.o(.text) for lv_obj_get_child_cnt
+    lv_calendar.o(.text) refers to lv_event.o(.text) for lv_event_send
+    lv_calendar.o(.text) refers to lv_calendar.o(.constdata) for lv_calendar_class
+    lv_calendar.o(.text) refers to lv_color.o(.text) for lv_palette_main
+    lv_calendar.o(.text) refers to lv_theme.o(.text) for lv_theme_get_color_primary
+    lv_calendar.o(.text) refers to lv_mem.o(.text) for lv_memset_00
+    lv_calendar.o(.text) refers to lv_flex.o(.text) for lv_obj_set_flex_flow
+    lv_calendar.o(.text) refers to lv_obj.o(.text) for lv_obj_add_flag
+    lv_calendar.o(.text) refers to lv_calendar.o(.data) for day_names_def
+    lv_calendar.o(.constdata) refers to lv_obj.o(.constdata) for lv_obj_class
+    lv_calendar.o(.constdata) refers to lv_calendar.o(.text) for lv_calendar_constructor
+    lv_calendar.o(.data) refers to lv_calendar.o(.conststring) for .conststring
+    lv_calendar_header_arrow.o(.text) refers to lv_obj_class.o(.text) for lv_obj_class_create_obj
+    lv_calendar_header_arrow.o(.text) refers to lv_event.o(.text) for lv_event_get_target
+    lv_calendar_header_arrow.o(.text) refers to lv_obj_tree.o(.text) for lv_obj_get_parent
+    lv_calendar_header_arrow.o(.text) refers to lv_calendar.o(.text) for lv_calendar_get_showed_date
+    lv_calendar_header_arrow.o(.text) refers to lv_label.o(.text) for lv_label_set_text_fmt
+    lv_calendar_header_arrow.o(.text) refers to lv_flex.o(.text) for lv_obj_set_flex_flow
+    lv_calendar_header_arrow.o(.text) refers to lv_btn.o(.text) for lv_btn_create
+    lv_calendar_header_arrow.o(.text) refers to lv_obj_style_gen.o(.text) for lv_obj_set_style_bg_img_src
+    lv_calendar_header_arrow.o(.text) refers to lv_obj_pos.o(.text) for lv_obj_set_height
+    lv_calendar_header_arrow.o(.text) refers to lv_obj.o(.text) for lv_obj_clear_flag
+    lv_calendar_header_arrow.o(.text) refers to lv_calendar_header_arrow.o(.constdata) for lv_calendar_header_arrow_class
+    lv_calendar_header_arrow.o(.text) refers to lv_calendar_header_arrow.o(.data) for month_names_def
+    lv_calendar_header_arrow.o(.constdata) refers to lv_obj.o(.constdata) for lv_obj_class
+    lv_calendar_header_arrow.o(.constdata) refers to lv_calendar_header_arrow.o(.text) for my_constructor
+    lv_calendar_header_arrow.o(.data) refers to lv_calendar_header_arrow.o(.conststring) for .conststring
+    lv_calendar_header_dropdown.o(.text) refers to lv_obj_class.o(.text) for lv_obj_class_create_obj
+    lv_calendar_header_dropdown.o(.text) refers to lv_event.o(.text) for lv_event_get_target
+    lv_calendar_header_dropdown.o(.text) refers to lv_obj_tree.o(.text) for lv_obj_get_parent
+    lv_calendar_header_dropdown.o(.text) refers to lv_calendar.o(.text) for lv_calendar_get_showed_date
+    lv_calendar_header_dropdown.o(.text) refers to lv_dropdown.o(.text) for lv_dropdown_set_selected
+    lv_calendar_header_dropdown.o(.text) refers to lv_flex.o(.text) for lv_obj_set_flex_flow
+    lv_calendar_header_dropdown.o(.text) refers to lv_calendar_header_dropdown.o(.constdata) for lv_calendar_header_dropdown_class
+    lv_calendar_header_dropdown.o(.text) refers to lv_calendar_header_dropdown.o(.data) for year_list
+    lv_calendar_header_dropdown.o(.constdata) refers to lv_obj.o(.constdata) for lv_obj_class
+    lv_calendar_header_dropdown.o(.constdata) refers to lv_calendar_header_dropdown.o(.text) for my_constructor
+    lv_calendar_header_dropdown.o(.data) refers to lv_calendar_header_dropdown.o(.conststring) for .conststring
+    lv_chart.o(.text) refers to lv_obj_class.o(.text) for lv_obj_class_create_obj
+    lv_chart.o(.text) refers to lv_obj_pos.o(.text) for lv_obj_invalidate
+    lv_chart.o(.text) refers to lv_ll.o(.text) for _lv_ll_get_tail
+    lv_chart.o(.text) refers to lv_mem.o(.text) for lv_mem_free
+    lv_chart.o(.text) refers to lv_obj_scroll.o(.text) for lv_obj_readjust_scroll
+    lv_chart.o(.text) refers to lv_chart.o(.constdata) for lv_chart_class
+    lv_chart.o(.text) refers to lv_obj_draw.o(.text) for lv_obj_refresh_ext_draw_size
+    lv_chart.o(.text) refers to lv_math.o(.text) for lv_map
+    lv_chart.o(.text) refers to lv_obj_style.o(.text) for lv_obj_get_style_prop
+    lv_chart.o(.text) refers to lv_area.o(.text) for _lv_area_intersect
+    lv_chart.o(.text) refers to lv_draw_line.o(.text) for lv_draw_line_dsc_init
+    lv_chart.o(.text) refers to lv_draw_rect.o(.text) for lv_draw_rect_dsc_init
+    lv_chart.o(.text) refers to lv_event.o(.text) for lv_event_send
+    lv_chart.o(.text) refers to lv_draw_label.o(.text) for lv_draw_label_dsc_init
+    lv_chart.o(.text) refers to lv_printf.o(.text) for lv_snprintf
+    lv_chart.o(.text) refers to lv_txt.o(.text) for lv_txt_get_size
+    lv_chart.o(.text) refers to lv_indev.o(.text) for lv_indev_get_act
+    lv_chart.o(.constdata) refers to lv_obj.o(.constdata) for lv_obj_class
+    lv_chart.o(.constdata) refers to lv_chart.o(.text) for lv_chart_constructor
+    lv_colorwheel.o(.text) refers to lv_obj_class.o(.text) for lv_obj_class_create_obj
+    lv_colorwheel.o(.text) refers to lv_obj_pos.o(.text) for lv_obj_invalidate_area
+    lv_colorwheel.o(.text) refers to lv_math.o(.text) for lv_trigo_sin
+    lv_colorwheel.o(.text) refers to lv_color.o(.text) for lv_color_rgb_to_hsv
+    lv_colorwheel.o(.text) refers to lv_obj.o(.text) for lv_obj_add_flag
+    lv_colorwheel.o(.text) refers to lv_colorwheel.o(.data) for create_knob_recolor
+    lv_colorwheel.o(.text) refers to lv_colorwheel.o(.constdata) for lv_colorwheel_class
+    lv_colorwheel.o(.text) refers to lv_event.o(.text) for lv_event_get_target
+    lv_colorwheel.o(.text) refers to lv_draw_line.o(.text) for lv_draw_line_dsc_init
+    lv_colorwheel.o(.text) refers to lv_obj_draw.o(.text) for lv_obj_init_draw_line_dsc
+    lv_colorwheel.o(.text) refers to lv_draw_mask.o(.text) for lv_draw_mask_radius_init
+    lv_colorwheel.o(.text) refers to lv_draw_rect.o(.text) for lv_draw_rect_dsc_init
+    lv_colorwheel.o(.text) refers to lv_indev.o(.text) for lv_indev_get_act
+    lv_colorwheel.o(.text) refers to lv_hal_tick.o(.text) for lv_tick_elaps
+    lv_colorwheel.o(.text) refers to lv_area.o(.text) for _lv_area_is_point_on
+    lv_colorwheel.o(.text) refers to lv_obj_style.o(.text) for lv_obj_get_style_prop
+    lv_colorwheel.o(.constdata) refers to lv_obj.o(.constdata) for lv_obj_class
+    lv_colorwheel.o(.constdata) refers to lv_colorwheel.o(.text) for lv_colorwheel_constructor
+    lv_imgbtn.o(.text) refers to lv_obj_class.o(.text) for lv_obj_class_create_obj
+    lv_imgbtn.o(.text) refers to lv_obj.o(.text) for lv_obj_get_state
+    lv_imgbtn.o(.text) refers to lv_img_decoder.o(.text) for lv_img_decoder_get_info
+    lv_imgbtn.o(.text) refers to lv_obj_pos.o(.text) for lv_obj_refresh_self_size
+    lv_imgbtn.o(.text) refers to lv_mem.o(.text) for lv_memset_00
+    lv_imgbtn.o(.text) refers to lv_event.o(.text) for lv_event_get_target
+    lv_imgbtn.o(.text) refers to lv_obj_style.o(.text) for lv_obj_get_style_prop
+    lv_imgbtn.o(.text) refers to lv_draw_img.o(.text) for lv_draw_img_dsc_init
+    lv_imgbtn.o(.text) refers to lv_obj_draw.o(.text) for lv_obj_init_draw_img_dsc
+    lv_imgbtn.o(.text) refers to lv_area.o(.text) for _lv_area_intersect
+    lv_imgbtn.o(.text) refers to lv_imgbtn.o(.constdata) for lv_imgbtn_class
+    lv_imgbtn.o(.constdata) refers to lv_obj.o(.constdata) for lv_obj_class
+    lv_imgbtn.o(.constdata) refers to lv_imgbtn.o(.text) for lv_imgbtn_constructor
+    lv_keyboard.o(.text) refers to lv_obj_class.o(.text) for lv_obj_class_create_obj
+    lv_keyboard.o(.text) refers to lv_obj.o(.text) for lv_obj_clear_state
+    lv_keyboard.o(.text) refers to lv_btnmatrix.o(.text) for lv_btnmatrix_set_ctrl_map
+    lv_keyboard.o(.text) refers to lv_mem.o(.text) for lv_mem_alloc
+    lv_keyboard.o(.text) refers to lv_event.o(.text) for lv_event_get_target
+    lv_keyboard.o(.text) refers to strcmp.o(.text) for strcmp
+    lv_keyboard.o(.text) refers to lv_textarea.o(.text) for lv_textarea_add_char
+    lv_keyboard.o(.text) refers to lv_obj_pos.o(.text) for lv_obj_align
+    lv_keyboard.o(.text) refers to lv_obj_style_gen.o(.text) for lv_obj_set_style_base_dir
+    lv_keyboard.o(.text) refers to lv_keyboard.o(.constdata) for lv_keyboard_class
+    lv_keyboard.o(.text) refers to lv_keyboard.o(.data) for kb_ctrl
+    lv_keyboard.o(.constdata) refers to lv_btnmatrix.o(.constdata) for lv_btnmatrix_class
+    lv_keyboard.o(.constdata) refers to lv_keyboard.o(.text) for lv_keyboard_constructor
+    lv_keyboard.o(.constdata) refers to lv_keyboard.o(.conststring) for .conststring
+    lv_keyboard.o(.data) refers to lv_keyboard.o(.constdata) for default_kb_map_lc
+    lv_led.o(.text) refers to lv_obj_class.o(.text) for lv_obj_class_create_obj
+    lv_led.o(.text) refers to lv_obj_pos.o(.text) for lv_obj_invalidate
+    lv_led.o(.text) refers to lv_theme.o(.text) for lv_theme_get_color_primary
+    lv_led.o(.text) refers to lv_event.o(.text) for lv_event_get_code
+    lv_led.o(.text) refers to lv_draw_rect.o(.text) for lv_draw_rect_dsc_init
+    lv_led.o(.text) refers to lv_obj_draw.o(.text) for lv_obj_init_draw_rect_dsc
+    lv_led.o(.text) refers to lv_led.o(.constdata) for lv_led_class
+    lv_led.o(.constdata) refers to lv_obj.o(.constdata) for lv_obj_class
+    lv_led.o(.constdata) refers to lv_led.o(.text) for lv_led_constructor
+    lv_list.o(.text) refers to lv_obj_class.o(.text) for lv_obj_class_create_obj
+    lv_list.o(.text) refers to lv_flex.o(.text) for lv_obj_set_flex_flow
+    lv_list.o(.text) refers to lv_label.o(.text) for lv_label_set_text
+    lv_list.o(.text) refers to lv_obj_pos.o(.text) for lv_obj_set_width
+    lv_list.o(.text) refers to lv_img.o(.text) for lv_img_create
+    lv_list.o(.text) refers to lv_obj_tree.o(.text) for lv_obj_get_child
+    lv_list.o(.text) refers to lv_obj.o(.text) for lv_obj_check_type
+    lv_list.o(.text) refers to lv_list.o(.constdata) for lv_list_class
+    lv_list.o(.text) refers to lv_label.o(.constdata) for lv_label_class
+    lv_list.o(.constdata) refers to lv_obj.o(.constdata) for lv_obj_class
+    lv_list.o(.constdata) refers to lv_btn.o(.constdata) for lv_btn_class
+    lv_list.o(.constdata) refers to lv_label.o(.constdata) for lv_label_class
+    lv_menu.o(.text) refers to lv_obj_class.o(.text) for lv_obj_class_create_obj
+    lv_menu.o(.text) refers to strlen.o(.text) for strlen
+    lv_menu.o(.text) refers to lv_mem.o(.text) for lv_mem_alloc
+    lv_menu.o(.text) refers to strcpy.o(.text) for strcpy
+    lv_menu.o(.text) refers to lv_obj_tree.o(.text) for lv_obj_move_to_index
+    lv_menu.o(.text) refers to lv_flex.o(.text) for lv_obj_set_flex_grow
+    lv_menu.o(.text) refers to lv_obj_pos.o(.text) for lv_obj_refr_size
+    lv_menu.o(.text) refers to lv_obj.o(.text) for lv_obj_add_flag
+    lv_menu.o(.text) refers to lv_ll.o(.text) for _lv_ll_clear
+    lv_menu.o(.text) refers to lv_event.o(.text) for lv_event_send
+    lv_menu.o(.text) refers to lv_menu.o(.constdata) for lv_menu_class
+    lv_menu.o(.text) refers to lv_btn.o(.text) for lv_btn_create
+    lv_menu.o(.text) refers to lv_img.o(.text) for lv_img_create
+    lv_menu.o(.text) refers to lv_label.o(.text) for lv_label_create
+    lv_menu.o(.text) refers to lv_group.o(.text) for lv_group_get_default
+    lv_menu.o(.text) refers to lv_flex.o(.data) for LV_LAYOUT_FLEX
+    lv_menu.o(.constdata) refers to lv_obj.o(.constdata) for lv_obj_class
+    lv_menu.o(.constdata) refers to lv_menu.o(.text) for lv_menu_constructor
+    lv_meter.o(.text) refers to lv_obj_class.o(.text) for lv_obj_class_create_obj
+    lv_meter.o(.text) refers to lv_ll.o(.text) for _lv_ll_ins_head
+    lv_meter.o(.text) refers to lv_mem.o(.text) for lv_memset_00
+    lv_meter.o(.text) refers to lv_obj_pos.o(.text) for lv_obj_invalidate
+    lv_meter.o(.text) refers to lv_math.o(.text) for lv_map
+    lv_meter.o(.text) refers to lv_img_decoder.o(.text) for lv_img_decoder_get_info
+    lv_meter.o(.text) refers to lv_meter.o(.constdata) for lv_meter_class
+    lv_meter.o(.text) refers to lv_img_buf.o(.text) for _lv_img_buf_get_transformed_area
+    lv_meter.o(.text) refers to lv_draw_arc.o(.text) for lv_draw_arc_get_area
+    lv_meter.o(.text) refers to lv_draw_line.o(.text) for lv_draw_line_dsc_init
+    lv_meter.o(.text) refers to lv_obj_draw.o(.text) for lv_obj_init_draw_line_dsc
+    lv_meter.o(.text) refers to lv_draw_img.o(.text) for lv_draw_img_dsc_init
+    lv_meter.o(.text) refers to lv_obj_style.o(.text) for lv_obj_get_style_opa_recursive
+    lv_meter.o(.text) refers to lv_event.o(.text) for lv_event_send
+    lv_meter.o(.text) refers to lv_draw_label.o(.text) for lv_draw_label_dsc_init
+    lv_meter.o(.text) refers to lv_draw_mask.o(.text) for lv_draw_mask_radius_init
+    lv_meter.o(.text) refers to lv_area.o(.text) for lv_point_transform
+    lv_meter.o(.text) refers to lv_printf.o(.text) for lv_snprintf
+    lv_meter.o(.text) refers to lv_txt.o(.text) for lv_txt_get_size
+    lv_meter.o(.text) refers to lv_draw_rect.o(.text) for lv_draw_rect_dsc_init
+    lv_meter.o(.constdata) refers to lv_obj.o(.constdata) for lv_obj_class
+    lv_meter.o(.constdata) refers to lv_meter.o(.text) for lv_meter_constructor
+    lv_msgbox.o(.text) refers to lv_obj.o(.text) for lv_obj_has_flag
+    lv_msgbox.o(.text) refers to lv_obj_tree.o(.text) for lv_obj_get_parent
+    lv_msgbox.o(.text) refers to lv_event.o(.text) for lv_event_get_target
+    lv_msgbox.o(.text) refers to lv_hal_disp.o(.text) for lv_disp_get_default
+    lv_msgbox.o(.text) refers to lv_disp.o(.text) for lv_disp_get_layer_top
+    lv_msgbox.o(.text) refers to lv_obj_class.o(.text) for lv_obj_class_create_obj
+    lv_msgbox.o(.text) refers to lv_obj_pos.o(.text) for lv_obj_set_size
+    lv_msgbox.o(.text) refers to lv_flex.o(.text) for lv_obj_set_flex_flow
+    lv_msgbox.o(.text) refers to strlen.o(.text) for strlen
+    lv_msgbox.o(.text) refers to lv_label.o(.text) for lv_label_create
+    lv_msgbox.o(.text) refers to lv_btn.o(.text) for lv_btn_create
+    lv_msgbox.o(.text) refers to lv_btnmatrix.o(.text) for lv_btnmatrix_create
+    lv_msgbox.o(.text) refers to lv_obj_style_gen.o(.text) for lv_obj_set_style_max_width
+    lv_msgbox.o(.text) refers to lv_obj_style.o(.text) for lv_obj_get_style_prop
+    lv_msgbox.o(.text) refers to lv_msgbox.o(.constdata) for lv_msgbox_backdrop_class
+    lv_msgbox.o(.constdata) refers to lv_obj.o(.constdata) for lv_obj_class
+    lv_span.o(.text) refers to lv_obj_class.o(.text) for lv_obj_class_create_obj
+    lv_span.o(.text) refers to lv_obj_pos.o(.text) for lv_obj_invalidate
+    lv_span.o(.text) refers to lv_ll.o(.text) for _lv_ll_ins_tail
+    lv_span.o(.text) refers to lv_style.o(.text) for lv_style_init
+    lv_span.o(.text) refers to lv_mem.o(.text) for lv_mem_free
+    lv_span.o(.text) refers to strlen.o(.text) for strlen
+    lv_span.o(.text) refers to strcpy.o(.text) for strcpy
+    lv_span.o(.text) refers to lv_obj_style_gen.o(.text) for lv_obj_set_style_text_align
+    lv_span.o(.text) refers to lv_txt.o(.text) for _lv_txt_get_next_line
+    lv_span.o(.text) refers to lv_obj_style.o(.text) for lv_obj_get_style_prop
+    lv_span.o(.text) refers to memseta.o(.text) for __aeabi_memclr4
+    lv_span.o(.text) refers to lv_span.o(.constdata) for lv_spangroup_class
+    lv_span.o(.text) refers to lv_font.o(.text) for lv_font_get_glyph_width
+    lv_span.o(.text) refers to lv_txt.o(.data) for _lv_txt_encoded_prev
+    lv_span.o(.text) refers to memmovea.o(.text) for __aeabi_memcpy4
+    lv_span.o(.text) refers to lv_area.o(.text) for _lv_area_intersect
+    lv_span.o(.text) refers to lv_draw_label.o(.text) for lv_draw_label_dsc_init
+    lv_span.o(.text) refers to lv_span.o(.bss) for snippet_stack
+    lv_span.o(.text) refers to lv_draw_line.o(.text) for lv_draw_line_dsc_init
+    lv_span.o(.text) refers to lv_event.o(.text) for lv_event_get_target
+    lv_span.o(.constdata) refers to lv_obj.o(.constdata) for lv_obj_class
+    lv_span.o(.constdata) refers to lv_span.o(.text) for lv_spangroup_constructor
+    lv_spinbox.o(.text) refers to lv_obj_class.o(.text) for lv_obj_class_create_obj
+    lv_spinbox.o(.text) refers to lv_mem.o(.text) for lv_memset_00
+    lv_spinbox.o(.text) refers to lv_printf.o(.text) for lv_snprintf
+    lv_spinbox.o(.text) refers to strlen.o(.text) for strlen
+    lv_spinbox.o(.text) refers to lv_textarea.o(.text) for lv_textarea_set_text
+    lv_spinbox.o(.text) refers to lv_math.o(.text) for lv_pow
+    lv_spinbox.o(.text) refers to lv_spinbox.o(.constdata) for lv_spinbox_class
+    lv_spinbox.o(.text) refers to lv_event.o(.text) for lv_obj_event_base
+    lv_spinbox.o(.text) refers to lv_indev.o(.text) for lv_indev_get_act
+    lv_spinbox.o(.text) refers to lv_obj.o(.text) for lv_obj_get_group
+    lv_spinbox.o(.text) refers to lv_group.o(.text) for lv_group_get_editing
+    lv_spinbox.o(.constdata) refers to lv_textarea.o(.constdata) for lv_textarea_class
+    lv_spinbox.o(.constdata) refers to lv_spinbox.o(.text) for lv_spinbox_constructor
+    lv_spinner.o(.text) refers to lv_obj_class.o(.text) for lv_obj_class_create_obj
+    lv_spinner.o(.text) refers to lv_arc.o(.text) for lv_arc_set_start_angle
+    lv_spinner.o(.text) refers to lv_obj.o(.text) for lv_obj_clear_flag
+    lv_spinner.o(.text) refers to lv_anim.o(.text) for lv_anim_init
+    lv_spinner.o(.text) refers to lv_spinner.o(.data) for time_param
+    lv_spinner.o(.text) refers to lv_spinner.o(.constdata) for lv_spinner_class
+    lv_spinner.o(.constdata) refers to lv_arc.o(.constdata) for lv_arc_class
+    lv_spinner.o(.constdata) refers to lv_spinner.o(.text) for lv_spinner_constructor
+    lv_tabview.o(.text) refers to lv_obj_class.o(.text) for lv_obj_class_create_obj
+    lv_tabview.o(.text) refers to lv_obj_tree.o(.text) for lv_obj_get_child
+    lv_tabview.o(.text) refers to lv_obj_pos.o(.text) for lv_obj_update_layout
+    lv_tabview.o(.text) refers to lv_obj_style.o(.text) for lv_obj_get_style_prop
+    lv_tabview.o(.text) refers to lv_obj_scroll.o(.text) for lv_obj_scroll_to_x
+    lv_tabview.o(.text) refers to lv_btnmatrix.o(.text) for lv_btnmatrix_set_btn_ctrl
+    lv_tabview.o(.text) refers to lv_obj.o(.text) for lv_obj_create
+    lv_tabview.o(.text) refers to lv_mem.o(.text) for lv_mem_alloc
+    lv_tabview.o(.text) refers to strlen.o(.text) for strlen
+    lv_tabview.o(.text) refers to strcpy.o(.text) for strcpy
+    lv_tabview.o(.text) refers to lv_event.o(.text) for lv_event_get_target
+    lv_tabview.o(.text) refers to lv_indev.o(.text) for lv_indev_get_act
+    lv_tabview.o(.text) refers to lv_tabview.o(.data) for tabpos_create
+    lv_tabview.o(.text) refers to lv_tabview.o(.constdata) for lv_tabview_class
+    lv_tabview.o(.text) refers to lv_flex.o(.text) for lv_obj_set_flex_flow
+    lv_tabview.o(.text) refers to lv_group.o(.text) for lv_group_get_default
+    lv_tabview.o(.constdata) refers to lv_obj.o(.constdata) for lv_obj_class
+    lv_tabview.o(.constdata) refers to lv_tabview.o(.text) for lv_tabview_constructor
+    lv_tileview.o(.text) refers to lv_obj_class.o(.text) for lv_obj_class_create_obj
+    lv_tileview.o(.text) refers to lv_obj_pos.o(.text) for lv_obj_get_x
+    lv_tileview.o(.text) refers to lv_obj_scroll.o(.text) for lv_obj_set_scroll_dir
+    lv_tileview.o(.text) refers to lv_obj_tree.o(.text) for lv_obj_get_child
+    lv_tileview.o(.text) refers to lv_event.o(.text) for lv_event_get_code
+    lv_tileview.o(.text) refers to lv_indev.o(.text) for lv_indev_get_act
+    lv_tileview.o(.text) refers to lv_obj.o(.text) for lv_obj_add_flag
+    lv_tileview.o(.text) refers to lv_tileview.o(.constdata) for lv_tileview_class
+    lv_tileview.o(.text) refers to lv_tileview.o(.data) for create_dir
+    lv_tileview.o(.constdata) refers to lv_obj.o(.constdata) for lv_obj_class
+    lv_tileview.o(.constdata) refers to lv_tileview.o(.text) for lv_tileview_constructor
+    lv_win.o(.text) refers to lv_obj_class.o(.text) for lv_obj_class_create_obj
+    lv_win.o(.text) refers to lv_obj_tree.o(.text) for lv_obj_get_child
+    lv_win.o(.text) refers to lv_label.o(.text) for lv_label_create
+    lv_win.o(.text) refers to lv_flex.o(.text) for lv_obj_set_flex_grow
+    lv_win.o(.text) refers to lv_btn.o(.text) for lv_btn_create
+    lv_win.o(.text) refers to lv_obj_pos.o(.text) for lv_obj_set_size
+    lv_win.o(.text) refers to lv_img.o(.text) for lv_img_create
+    lv_win.o(.text) refers to lv_obj.o(.text) for lv_obj_create
+    lv_win.o(.text) refers to lv_win.o(.data) for create_header_height
+    lv_win.o(.text) refers to lv_win.o(.constdata) for lv_win_class
+    lv_win.o(.constdata) refers to lv_obj.o(.constdata) for lv_obj_class
+    lv_win.o(.constdata) refers to lv_win.o(.text) for lv_win_constructor
+    lv_extra.o(.text) refers to lv_flex.o(.text) for lv_flex_init
+    lv_extra.o(.text) refers to lv_grid.o(.text) for lv_grid_init
+    lv_font_fmt_txt.o(.text) refers to lv_utils.o(.text) for _lv_utils_bsearch
+    lv_font_loader.o(.text) refers to lv_mem.o(.text) for lv_mem_free
+    lv_font_loader.o(.text) refers to lv_fs.o(.text) for lv_fs_seek
+    lv_font_loader.o(.text) refers to memcmp.o(.text) for memcmp
+    lv_font_loader.o(.text) refers to memseta.o(.text) for __aeabi_memclr4
+    lv_font_loader.o(.text) refers to lv_font_fmt_txt.o(.text) for lv_font_get_glyph_dsc_fmt_txt
+    lv_font_montserrat_14.o(.constdata) refers to lv_font_montserrat_14.o(.data) for cache
+    lv_font_montserrat_14.o(.constdata) refers to lv_font_fmt_txt.o(.text) for lv_font_get_glyph_dsc_fmt_txt
+    lv_font_montserrat_28.o(.constdata) refers to lv_font_montserrat_28.o(.data) for cache
+    lv_font_montserrat_28.o(.constdata) refers to lv_font_fmt_txt.o(.text) for lv_font_get_glyph_dsc_fmt_txt
+    lv_hal_disp.o(.text) refers to lv_mem.o(.text) for lv_memset_00
+    lv_hal_disp.o(.text) refers to lv_ll.o(.text) for _lv_ll_ins_head
+    lv_hal_disp.o(.text) refers to lv_timer.o(.text) for lv_timer_create
+    lv_hal_disp.o(.text) refers to lv_theme_default.o(.text) for lv_theme_default_is_inited
+    lv_hal_disp.o(.text) refers to lv_color.o(.text) for lv_palette_main
+    lv_hal_disp.o(.text) refers to lv_obj.o(.text) for lv_obj_create
+    lv_hal_disp.o(.text) refers to lv_obj_scroll.o(.text) for lv_obj_set_scrollbar_mode
+    lv_hal_disp.o(.text) refers to lv_obj_pos.o(.text) for lv_obj_invalidate
+    lv_hal_disp.o(.text) refers to lv_hal_disp.o(.data) for fg_opa_save
+    lv_hal_disp.o(.text) refers to lv_draw_sw.o(.text) for lv_draw_sw_init_ctx
+    lv_hal_disp.o(.text) refers to lv_gc.o(.bss) for _lv_disp_ll
+    lv_hal_disp.o(.text) refers to lv_refr.o(.text) for _lv_disp_refr_timer
+    lv_hal_disp.o(.text) refers to lv_font_montserrat_14.o(.constdata) for lv_font_montserrat_14
+    lv_hal_disp.o(.text) refers to lv_area.o(.text) for lv_area_set_width
+    lv_hal_disp.o(.text) refers to lv_event.o(.text) for lv_event_send
+    lv_hal_disp.o(.text) refers to lv_obj_tree.o(.text) for lv_obj_tree_walk
+    lv_hal_disp.o(.text) refers to lv_hal_indev.o(.text) for lv_indev_get_next
+    lv_hal_disp.o(.text) refers to lv_img_buf.o(.text) for lv_img_buf_get_px_alpha
+    lv_hal_disp.o(.text) refers to lv_obj_style.o(.text) for lv_obj_remove_style
+    lv_hal_indev.o(.text) refers to lv_mem.o(.text) for lv_memset_00
+    lv_hal_indev.o(.text) refers to lv_hal_disp.o(.text) for lv_disp_get_default
+    lv_hal_indev.o(.text) refers to lv_ll.o(.text) for _lv_ll_ins_head
+    lv_hal_indev.o(.text) refers to lv_timer.o(.text) for lv_timer_create
+    lv_hal_indev.o(.text) refers to lv_gc.o(.bss) for _lv_indev_ll
+    lv_hal_indev.o(.text) refers to lv_indev.o(.text) for lv_indev_read_timer_cb
+    lv_hal_tick.o(.text) refers to lv_hal_tick.o(.data) for tick_irq_flag
+    lv_anim.o(.text) refers to lv_ll.o(.text) for _lv_ll_get_head
+    lv_anim.o(.text) refers to lv_timer.o(.text) for lv_timer_pause
+    lv_anim.o(.text) refers to lv_mem.o(.text) for lv_mem_free
+    lv_anim.o(.text) refers to lv_hal_tick.o(.text) for lv_tick_elaps
+    lv_anim.o(.text) refers to lv_math.o(.text) for lv_map
+    lv_anim.o(.text) refers to lv_anim.o(.data) for anim_list_changed
+    lv_anim.o(.text) refers to lv_gc.o(.bss) for _lv_anim_ll
+    lv_anim_timeline.o(.text) refers to lv_mem.o(.text) for lv_mem_alloc
+    lv_anim_timeline.o(.text) refers to lv_anim.o(.text) for lv_anim_del
+    lv_anim_timeline.o(.text) refers to memmovea.o(.text) for __aeabi_memcpy4
+    lv_area.o(.text) refers to lv_math.o(.text) for lv_trigo_sin
+    lv_area.o(.text) refers to lv_area.o(.data) for angle_prev
+    lv_async.o(.text) refers to lv_mem.o(.text) for lv_mem_free
+    lv_async.o(.text) refers to lv_timer.o(.text) for lv_timer_create
+    lv_color.o(.text) refers to lv_color.o(.constdata) for colors
+    lv_fs.o(.text) refers to lv_ll.o(.text) for _lv_ll_init
+    lv_fs.o(.text) refers to lv_mem.o(.text) for lv_mem_alloc
+    lv_fs.o(.text) refers to lv_gc.o(.bss) for _lv_fsdrv_ll
+    lv_fs.o(.text) refers to strlen.o(.text) for strlen
+    lv_gc.o(.text) refers to lv_mem.o(.text) for lv_memset_00
+    lv_gc.o(.text) refers to lv_gc.o(.bss) for _lv_timer_ll
+    lv_gc.o(.text) refers to lv_gc.o(.data) for _lv_layout_list
+    lv_ll.o(.text) refers to lv_mem.o(.text) for lv_mem_alloc
+    lv_lru.o(.text) refers to lv_mem.o(.text) for lv_mem_alloc
+    lv_lru.o(.text) refers to lv_math.o(.text) for lv_rand
+    lv_lru.o(.text) refers to memcmp.o(.text) for memcmp
+    lv_lru.o(.text) refers to memmovea.o(.text) for __aeabi_memcpy
+    lv_math.o(.text) refers to lv_math.o(.constdata) for sin0_90_table
+    lv_math.o(.text) refers to lv_math.o(.data) for a
+    lv_mem.o(.text) refers to lv_tlsf.o(.text) for lv_tlsf_create_with_pool
+    lv_mem.o(.text) refers to lv_mem.o(.bss) for work_mem_int
+    lv_mem.o(.text) refers to lv_mem.o(.data) for tlsf
+    lv_mem.o(.text) refers to lv_gc.o(.bss) for lv_mem_buf
+    lv_printf.o(.text) refers to uldiv.o(.text) for __aeabi_uldivmod
+    lv_style.o(.text) refers to lv_mem.o(.text) for lv_memset_00
+    lv_style.o(.text) refers to lv_font_montserrat_14.o(.constdata) for lv_font_montserrat_14
+    lv_style.o(.text) refers to lv_gc.o(.data) for _lv_style_custom_prop_flag_lookup_table
+    lv_style.o(.text) refers to lv_style.o(.data) for _lv_style_custom_prop_flag_lookup_table_size
+    lv_style.o(.text) refers to lv_style.o(.constdata) for null_style_value
+    lv_style.o(.text) refers to lv_anim.o(.text) for lv_anim_path_linear
+    lv_style_gen.o(.text) refers to lv_style.o(.text) for lv_style_set_prop
+    lv_timer.o(.text) refers to lv_ll.o(.text) for _lv_ll_init
+    lv_timer.o(.text) refers to lv_hal_tick.o(.text) for lv_tick_elaps
+    lv_timer.o(.text) refers to lv_mem.o(.text) for lv_mem_free
+    lv_timer.o(.text) refers to lv_timer.o(.data) for lv_timer_run
+    lv_timer.o(.text) refers to lv_gc.o(.bss) for _lv_timer_ll
+    lv_timer.o(.text) refers to lv_gc.o(.data) for _lv_timer_act
+    lv_tlsf.o(.text) refers to lv_mem.o(.text) for lv_memcpy
+    lv_txt.o(.text) refers to lv_font.o(.text) for lv_font_get_glyph_width
+    lv_txt.o(.text) refers to lv_txt.o(.data) for _lv_txt_encoded_next
+    lv_txt.o(.text) refers to strlen.o(.text) for strlen
+    lv_txt.o(.text) refers to lv_printf.o(.text) for lv_vsnprintf
+    lv_txt.o(.text) refers to lv_mem.o(.text) for lv_mem_alloc
+    lv_txt.o(.data) refers to lv_txt.o(.text) for lv_txt_utf8_size
+    lv_arc.o(.text) refers to lv_obj_class.o(.text) for lv_obj_class_create_obj
+    lv_arc.o(.text) refers to lv_obj_style.o(.text) for lv_obj_get_style_prop
+    lv_arc.o(.text) refers to lv_math.o(.text) for lv_trigo_sin
+    lv_arc.o(.text) refers to lv_obj_pos.o(.text) for lv_obj_get_width
+    lv_arc.o(.text) refers to lv_area.o(.text) for lv_area_increase
+    lv_arc.o(.text) refers to lv_draw_arc.o(.text) for lv_draw_arc_get_area
+    lv_arc.o(.text) refers to lv_arc.o(.constdata) for lv_arc_class
+    lv_arc.o(.text) refers to lv_obj_style_gen.o(.text) for lv_obj_set_style_transform_pivot_x
+    lv_arc.o(.text) refers to lv_hal_tick.o(.text) for lv_tick_get
+    lv_arc.o(.text) refers to lv_obj.o(.text) for lv_obj_add_flag
+    lv_arc.o(.text) refers to lv_event.o(.text) for lv_event_get_target
+    lv_arc.o(.text) refers to lv_obj_draw.o(.text) for lv_obj_draw_dsc_init
+    lv_arc.o(.text) refers to lv_draw_rect.o(.text) for lv_draw_rect_dsc_init
+    lv_arc.o(.text) refers to lv_indev.o(.text) for lv_indev_get_act
+    lv_arc.o(.text) refers to lv_hal_disp.o(.text) for lv_disp_get_dpi
+    lv_arc.o(.text) refers to lv_group.o(.text) for lv_group_get_editing
+    lv_arc.o(.constdata) refers to lv_obj.o(.constdata) for lv_obj_class
+    lv_arc.o(.constdata) refers to lv_arc.o(.text) for lv_arc_constructor
+    lv_bar.o(.text) refers to lv_obj_class.o(.text) for lv_obj_class_create_obj
+    lv_bar.o(.text) refers to lv_obj_pos.o(.text) for lv_obj_invalidate
+    lv_bar.o(.text) refers to lv_anim.o(.text) for lv_anim_del
+    lv_bar.o(.text) refers to lv_obj_style.o(.text) for lv_obj_get_style_prop
+    lv_bar.o(.text) refers to lv_obj.o(.text) for lv_obj_clear_flag
+    lv_bar.o(.text) refers to lv_event.o(.text) for lv_event_get_target
+    lv_bar.o(.text) refers to lv_bar.o(.constdata) for lv_bar_class
+    lv_bar.o(.text) refers to lv_obj_draw.o(.text) for lv_obj_draw_dsc_init
+    lv_bar.o(.text) refers to lv_draw_rect.o(.text) for lv_draw_rect_dsc_init
+    lv_bar.o(.text) refers to lv_draw_mask.o(.text) for lv_draw_mask_radius_init
+    lv_bar.o(.constdata) refers to lv_obj.o(.constdata) for lv_obj_class
+    lv_bar.o(.constdata) refers to lv_bar.o(.text) for lv_bar_constructor
+    lv_btn.o(.text) refers to lv_obj_class.o(.text) for lv_obj_class_create_obj
+    lv_btn.o(.text) refers to lv_obj.o(.text) for lv_obj_clear_flag
+    lv_btn.o(.text) refers to lv_btn.o(.constdata) for lv_btn_class
+    lv_btn.o(.constdata) refers to lv_obj.o(.constdata) for lv_obj_class
+    lv_btn.o(.constdata) refers to lv_btn.o(.text) for lv_btn_constructor
+    lv_btnmatrix.o(.text) refers to lv_obj_class.o(.text) for lv_obj_class_create_obj
+    lv_btnmatrix.o(.text) refers to strcmp.o(.text) for strcmp
+    lv_btnmatrix.o(.text) refers to lv_mem.o(.text) for lv_mem_free
+    lv_btnmatrix.o(.text) refers to lv_obj_style.o(.text) for lv_obj_get_style_prop
+    lv_btnmatrix.o(.text) refers to lv_obj_pos.o(.text) for lv_obj_get_content_width
+    lv_btnmatrix.o(.text) refers to lv_area.o(.text) for lv_area_set
+    lv_btnmatrix.o(.text) refers to lv_obj_draw.o(.text) for lv_obj_refresh_ext_draw_size
+    lv_btnmatrix.o(.text) refers to lv_obj_tree.o(.text) for lv_obj_get_disp
+    lv_btnmatrix.o(.text) refers to lv_hal_disp.o(.text) for lv_disp_get_dpi
+    lv_btnmatrix.o(.text) refers to lv_btnmatrix.o(.constdata) for lv_btnmatrix_class
+    lv_btnmatrix.o(.text) refers to lv_obj.o(.text) for lv_obj_has_flag
+    lv_btnmatrix.o(.text) refers to lv_event.o(.text) for lv_event_get_target
+    lv_btnmatrix.o(.text) refers to lv_draw_rect.o(.text) for lv_draw_rect_dsc_init
+    lv_btnmatrix.o(.text) refers to lv_draw_label.o(.text) for lv_draw_label_dsc_init
+    lv_btnmatrix.o(.text) refers to lv_txt.o(.text) for lv_txt_get_size
+    lv_btnmatrix.o(.text) refers to lv_btnmatrix.o(.data) for lv_btnmatrix_def_map
+    lv_btnmatrix.o(.text) refers to lv_indev.o(.text) for lv_indev_get_act
+    lv_btnmatrix.o(.text) refers to lv_hal_indev.o(.text) for lv_indev_get_next
+    lv_btnmatrix.o(.text) refers to lv_group.o(.text) for lv_group_get_editing
+    lv_btnmatrix.o(.constdata) refers to lv_obj.o(.constdata) for lv_obj_class
+    lv_btnmatrix.o(.constdata) refers to lv_btnmatrix.o(.text) for lv_btnmatrix_constructor
+    lv_btnmatrix.o(.data) refers to lv_btnmatrix.o(.conststring) for .conststring
+    lv_canvas.o(.text) refers to lv_obj_class.o(.text) for lv_obj_class_create_obj
+    lv_canvas.o(.text) refers to lv_img.o(.text) for lv_img_set_src
+    lv_canvas.o(.text) refers to lv_img_cache.o(.text) for lv_img_cache_invalidate_src
+    lv_canvas.o(.text) refers to lv_img_buf.o(.text) for lv_img_buf_set_px_color
+    lv_canvas.o(.text) refers to lv_obj_pos.o(.text) for lv_obj_invalidate
+    lv_canvas.o(.text) refers to lv_draw_img.o(.text) for lv_img_cf_get_px_size
+    lv_canvas.o(.text) refers to lv_mem.o(.text) for lv_memcpy
+    lv_canvas.o(.text) refers to lv_draw_sw_transform.o(.text) for lv_draw_sw_transform
+    lv_canvas.o(.text) refers to lv_canvas.o(.constdata) for lv_canvas_class
+    lv_canvas.o(.text) refers to lv_draw_sw.o(.text) for lv_draw_sw_deinit_ctx
+    lv_canvas.o(.text) refers to lv_hal_disp.o(.text) for lv_disp_drv_init
+    lv_canvas.o(.text) refers to lv_refr.o(.text) for _lv_refr_get_disp_refreshing
+    lv_canvas.o(.text) refers to lv_draw_rect.o(.text) for lv_draw_rect
+    lv_canvas.o(.text) refers to lv_draw_label.o(.text) for lv_draw_label
+    lv_canvas.o(.text) refers to lv_img_decoder.o(.text) for lv_img_decoder_get_info
+    lv_canvas.o(.text) refers to lv_draw_line.o(.text) for lv_draw_line
+    lv_canvas.o(.text) refers to lv_draw_triangle.o(.text) for lv_draw_polygon
+    lv_canvas.o(.text) refers to lv_draw_arc.o(.text) for lv_draw_arc
+    lv_canvas.o(.text) refers to lv_obj_style.o(.text) for lv_obj_get_style_prop
+    lv_canvas.o(.constdata) refers to lv_img.o(.constdata) for lv_img_class
+    lv_canvas.o(.constdata) refers to lv_canvas.o(.text) for lv_canvas_constructor
+    lv_checkbox.o(.text) refers to lv_obj_class.o(.text) for lv_obj_class_create_obj
+    lv_checkbox.o(.text) refers to strlen.o(.text) for strlen
+    lv_checkbox.o(.text) refers to lv_mem.o(.text) for lv_mem_realloc
+    lv_checkbox.o(.text) refers to strcpy.o(.text) for strcpy
+    lv_checkbox.o(.text) refers to lv_obj_pos.o(.text) for lv_obj_refresh_self_size
+    lv_checkbox.o(.text) refers to lv_obj.o(.text) for lv_obj_add_flag
+    lv_checkbox.o(.text) refers to lv_event.o(.text) for lv_event_get_target
+    lv_checkbox.o(.text) refers to lv_obj_style.o(.text) for lv_obj_get_style_prop
+    lv_checkbox.o(.text) refers to lv_draw_rect.o(.text) for lv_draw_rect_dsc_init
+    lv_checkbox.o(.text) refers to lv_obj_draw.o(.text) for lv_obj_init_draw_rect_dsc
+    lv_checkbox.o(.text) refers to lv_txt.o(.text) for lv_txt_get_size
+    lv_checkbox.o(.text) refers to lv_draw_label.o(.text) for lv_draw_label_dsc_init
+    lv_checkbox.o(.text) refers to lv_checkbox.o(.constdata) for lv_checkbox_class
+    lv_checkbox.o(.constdata) refers to lv_obj.o(.constdata) for lv_obj_class
+    lv_checkbox.o(.constdata) refers to lv_checkbox.o(.text) for lv_checkbox_constructor
+    lv_dropdown.o(.text) refers to lv_obj_class.o(.text) for lv_obj_class_create_obj
+    lv_dropdown.o(.text) refers to lv_obj_pos.o(.text) for lv_obj_invalidate
+    lv_dropdown.o(.text) refers to strlen.o(.text) for strlen
+    lv_dropdown.o(.text) refers to lv_mem.o(.text) for lv_mem_free
+    lv_dropdown.o(.text) refers to strcpy.o(.text) for strcpy
+    lv_dropdown.o(.text) refers to lv_txt.o(.text) for _lv_txt_ins
+    lv_dropdown.o(.text) refers to strcat.o(.text) for strcat
+    lv_dropdown.o(.text) refers to lv_obj_tree.o(.text) for lv_obj_get_child
+    lv_dropdown.o(.text) refers to lv_obj_scroll.o(.text) for lv_obj_scroll_to_y
+    lv_dropdown.o(.text) refers to lv_dropdown.o(.constdata) for lv_dropdown_class
+    lv_dropdown.o(.text) refers to lv_txt.o(.data) for _lv_txt_encoded_get_char_id
+    lv_dropdown.o(.text) refers to memcmp.o(.text) for memcmp
+    lv_dropdown.o(.text) refers to lv_obj.o(.text) for lv_obj_add_state
+    lv_dropdown.o(.text) refers to lv_event.o(.text) for lv_event_send
+    lv_dropdown.o(.text) refers to lv_label.o(.text) for lv_label_set_text_static
+    lv_dropdown.o(.text) refers to lv_obj_style.o(.text) for lv_obj_get_style_prop
+    lv_dropdown.o(.text) refers to lv_hal_disp.o(.text) for lv_disp_get_default
+    lv_dropdown.o(.text) refers to lv_draw_label.o(.text) for lv_draw_label_dsc_init
+    lv_dropdown.o(.text) refers to lv_obj_draw.o(.text) for lv_obj_init_draw_label_dsc
+    lv_dropdown.o(.text) refers to lv_draw_img.o(.text) for lv_img_src_get_type
+    lv_dropdown.o(.text) refers to lv_img_decoder.o(.text) for lv_img_decoder_get_info
+    lv_dropdown.o(.text) refers to lv_indev.o(.text) for lv_indev_get_act
+    lv_dropdown.o(.text) refers to lv_group.o(.text) for lv_group_set_editing
+    lv_dropdown.o(.text) refers to lv_area.o(.text) for _lv_area_intersect
+    lv_dropdown.o(.text) refers to lv_draw_rect.o(.text) for lv_draw_rect_dsc_init
+    lv_dropdown.o(.constdata) refers to lv_obj.o(.constdata) for lv_obj_class
+    lv_dropdown.o(.constdata) refers to lv_dropdown.o(.text) for lv_dropdown_constructor
+    lv_img.o(.text) refers to lv_obj_class.o(.text) for lv_obj_class_create_obj
+    lv_img.o(.text) refers to lv_obj_pos.o(.text) for lv_obj_invalidate
+    lv_img.o(.text) refers to lv_draw_img.o(.text) for lv_img_src_get_type
+    lv_img.o(.text) refers to lv_mem.o(.text) for lv_mem_free
+    lv_img.o(.text) refers to lv_img_decoder.o(.text) for lv_img_decoder_get_info
+    lv_img.o(.text) refers to strlen.o(.text) for strlen
+    lv_img.o(.text) refers to strcpy.o(.text) for strcpy
+    lv_img.o(.text) refers to lv_obj_style.o(.text) for lv_obj_get_style_prop
+    lv_img.o(.text) refers to lv_txt.o(.text) for lv_txt_get_size
+    lv_img.o(.text) refers to lv_obj_draw.o(.text) for lv_obj_refresh_ext_draw_size
+    lv_img.o(.text) refers to lv_img_buf.o(.text) for _lv_img_buf_get_transformed_area
+    lv_img.o(.text) refers to lv_obj_tree.o(.text) for lv_obj_get_disp
+    lv_img.o(.text) refers to lv_disp.o(.text) for lv_disp_enable_invalidation
+    lv_img.o(.text) refers to lv_img.o(.constdata) for lv_img_class
+    lv_img.o(.text) refers to lv_obj.o(.text) for lv_obj_clear_flag
+    lv_img.o(.text) refers to lv_event.o(.text) for lv_event_get_code
+    lv_img.o(.text) refers to lv_area.o(.text) for _lv_area_is_in
+    lv_img.o(.text) refers to lv_draw_label.o(.text) for lv_draw_label_dsc_init
+    lv_img.o(.constdata) refers to lv_obj.o(.constdata) for lv_obj_class
+    lv_img.o(.constdata) refers to lv_img.o(.text) for lv_img_constructor
+    lv_label.o(.text) refers to lv_obj_class.o(.text) for lv_obj_class_create_obj
+    lv_label.o(.text) refers to lv_mem.o(.text) for lv_mem_free
+    lv_label.o(.text) refers to lv_obj_style.o(.text) for lv_obj_get_style_prop
+    lv_label.o(.text) refers to lv_obj_pos.o(.text) for lv_obj_get_content_coords
+    lv_label.o(.text) refers to lv_txt.o(.text) for _lv_txt_get_next_line
+    lv_label.o(.text) refers to lv_font.o(.text) for lv_font_get_glyph_width
+    lv_label.o(.text) refers to lv_obj_tree.o(.text) for lv_obj_get_disp
+    lv_label.o(.text) refers to lv_label.o(.constdata) for lv_label_class
+    lv_label.o(.text) refers to lv_txt.o(.data) for _lv_txt_encoded_prev
+    lv_label.o(.text) refers to lv_hal_disp.o(.text) for lv_disp_get_dpi
+    lv_label.o(.text) refers to lv_anim.o(.text) for lv_anim_init
+    lv_label.o(.text) refers to strlen.o(.text) for strlen
+    lv_label.o(.text) refers to strcpy.o(.text) for strcpy
+    lv_label.o(.text) refers to lv_obj.o(.text) for lv_obj_clear_flag
+    lv_label.o(.text) refers to lv_event.o(.text) for lv_event_get_target
+    lv_label.o(.text) refers to lv_draw_label.o(.text) for lv_draw_label_dsc_init
+    lv_label.o(.text) refers to lv_obj_draw.o(.text) for lv_obj_init_draw_label_dsc
+    lv_label.o(.text) refers to lv_area.o(.text) for _lv_area_intersect
+    lv_label.o(.text) refers to lv_obj_scroll.o(.text) for lv_obj_get_scroll_top
+    lv_label.o(.constdata) refers to lv_obj.o(.constdata) for lv_obj_class
+    lv_label.o(.constdata) refers to lv_label.o(.text) for lv_label_constructor
+    lv_line.o(.text) refers to lv_obj_class.o(.text) for lv_obj_class_create_obj
+    lv_line.o(.text) refers to lv_obj_pos.o(.text) for lv_obj_refresh_self_size
+    lv_line.o(.text) refers to lv_obj.o(.text) for lv_obj_clear_flag
+    lv_line.o(.text) refers to lv_event.o(.text) for lv_obj_event_base
+    lv_line.o(.text) refers to lv_obj_scroll.o(.text) for lv_obj_get_scroll_x
+    lv_line.o(.text) refers to lv_draw_line.o(.text) for lv_draw_line_dsc_init
+    lv_line.o(.text) refers to lv_obj_draw.o(.text) for lv_obj_init_draw_line_dsc
+    lv_line.o(.text) refers to lv_obj_style.o(.text) for lv_obj_get_style_prop
+    lv_line.o(.text) refers to lv_line.o(.constdata) for lv_line_class
+    lv_line.o(.constdata) refers to lv_obj.o(.constdata) for lv_obj_class
+    lv_line.o(.constdata) refers to lv_line.o(.text) for lv_line_constructor
+    lv_roller.o(.text) refers to lv_obj_class.o(.text) for lv_obj_class_create_obj
+    lv_roller.o(.text) refers to lv_obj_tree.o(.text) for lv_obj_get_child
+    lv_roller.o(.text) refers to lv_obj_pos.o(.text) for lv_obj_get_content_height
+    lv_roller.o(.text) refers to lv_label.o(.text) for lv_label_set_text
+    lv_roller.o(.text) refers to strlen.o(.text) for strlen
+    lv_roller.o(.text) refers to lv_mem.o(.text) for lv_mem_buf_get
+    lv_roller.o(.text) refers to strcpy.o(.text) for strcpy
+    lv_roller.o(.text) refers to lv_obj_draw.o(.text) for lv_obj_refresh_ext_draw_size
+    lv_roller.o(.text) refers to lv_obj_style.o(.text) for lv_obj_calculate_style_text_align
+    lv_roller.o(.text) refers to lv_anim.o(.text) for lv_anim_del
+    lv_roller.o(.text) refers to lv_roller.o(.constdata) for lv_roller_class
+    lv_roller.o(.text) refers to lv_obj.o(.text) for lv_obj_clear_flag
+    lv_roller.o(.text) refers to lv_event.o(.text) for lv_event_get_code
+    lv_roller.o(.text) refers to lv_draw_rect.o(.text) for lv_draw_rect_dsc_init
+    lv_roller.o(.text) refers to lv_draw_label.o(.text) for lv_draw_label_dsc_init
+    lv_roller.o(.text) refers to lv_area.o(.text) for _lv_area_intersect
+    lv_roller.o(.text) refers to lv_txt.o(.text) for lv_txt_get_size
+    lv_roller.o(.text) refers to lv_indev.o(.text) for lv_indev_get_act
+    lv_roller.o(.text) refers to lv_group.o(.text) for lv_group_get_editing
+    lv_roller.o(.text) refers to lv_indev_scroll.o(.text) for lv_indev_scroll_throw_predict
+    lv_roller.o(.text) refers to lv_txt.o(.data) for _lv_txt_encoded_next
+    lv_roller.o(.constdata) refers to lv_obj.o(.constdata) for lv_obj_class
+    lv_roller.o(.constdata) refers to lv_roller.o(.text) for lv_roller_constructor
+    lv_roller.o(.constdata) refers to lv_label.o(.constdata) for lv_label_class
+    lv_slider.o(.text) refers to lv_bar.o(.text) for lv_bar_get_mode
+    lv_slider.o(.text) refers to lv_obj_class.o(.text) for lv_obj_class_create_obj
+    lv_slider.o(.text) refers to lv_obj.o(.text) for lv_obj_clear_flag
+    lv_slider.o(.text) refers to lv_hal_disp.o(.text) for lv_disp_get_dpi
+    lv_slider.o(.text) refers to lv_obj_pos.o(.text) for lv_obj_set_ext_click_area
+    lv_slider.o(.text) refers to lv_event.o(.text) for lv_event_get_target
+    lv_slider.o(.text) refers to lv_draw_rect.o(.text) for lv_draw_rect_dsc_init
+    lv_slider.o(.text) refers to lv_obj_draw.o(.text) for lv_obj_init_draw_rect_dsc
+    lv_slider.o(.text) refers to lv_mem.o(.text) for lv_memcpy
+    lv_slider.o(.text) refers to lv_area.o(.text) for lv_area_increase
+    lv_slider.o(.text) refers to lv_slider.o(.constdata) for lv_slider_class
+    lv_slider.o(.text) refers to lv_indev.o(.text) for lv_indev_get_act
+    lv_slider.o(.text) refers to lv_group.o(.text) for lv_group_get_editing
+    lv_slider.o(.text) refers to lv_obj_style.o(.text) for lv_obj_get_style_prop
+    lv_slider.o(.constdata) refers to lv_bar.o(.constdata) for lv_bar_class
+    lv_slider.o(.constdata) refers to lv_slider.o(.text) for lv_slider_constructor
+    lv_switch.o(.text) refers to lv_obj_class.o(.text) for lv_obj_class_create_obj
+    lv_switch.o(.text) refers to lv_obj.o(.text) for lv_obj_clear_flag
+    lv_switch.o(.text) refers to lv_anim.o(.text) for lv_anim_del
+    lv_switch.o(.text) refers to lv_event.o(.text) for lv_event_get_target
+    lv_switch.o(.text) refers to lv_draw_rect.o(.text) for lv_draw_rect_dsc_init
+    lv_switch.o(.text) refers to lv_obj_draw.o(.text) for lv_obj_init_draw_rect_dsc
+    lv_switch.o(.text) refers to lv_obj_pos.o(.text) for lv_obj_get_height
+    lv_switch.o(.text) refers to lv_obj_style.o(.text) for lv_obj_get_style_prop
+    lv_switch.o(.text) refers to lv_switch.o(.constdata) for lv_switch_class
+    lv_switch.o(.constdata) refers to lv_obj.o(.constdata) for lv_obj_class
+    lv_switch.o(.constdata) refers to lv_switch.o(.text) for lv_switch_constructor
+    lv_table.o(.text) refers to lv_obj_class.o(.text) for lv_obj_class_create_obj
+    lv_table.o(.text) refers to lv_obj_scroll.o(.text) for lv_obj_get_scroll_x
+    lv_table.o(.text) refers to lv_obj_pos.o(.text) for lv_obj_get_width
+    lv_table.o(.text) refers to lv_txt.o(.text) for lv_txt_get_size
+    lv_table.o(.text) refers to lv_area.o(.text) for lv_area_move
+    lv_table.o(.text) refers to strcpy.o(.text) for strcpy
+    lv_table.o(.text) refers to strlen.o(.text) for strlen
+    lv_table.o(.text) refers to lv_table.o(.constdata) for lv_table_class
+    lv_table.o(.text) refers to lv_mem.o(.text) for lv_mem_realloc
+    lv_table.o(.text) refers to lv_printf.o(.text) for lv_vsnprintf
+    lv_table.o(.text) refers to lv_event.o(.text) for lv_event_get_target
+    lv_table.o(.text) refers to lv_obj_style.o(.text) for lv_obj_get_style_prop
+    lv_table.o(.text) refers to lv_draw_rect.o(.text) for lv_draw_rect_dsc_init
+    lv_table.o(.text) refers to lv_obj_draw.o(.text) for lv_obj_init_draw_rect_dsc
+    lv_table.o(.text) refers to lv_draw_label.o(.text) for lv_draw_label_dsc_init
+    lv_table.o(.text) refers to lv_indev.o(.text) for lv_indev_get_act
+    lv_table.o(.constdata) refers to lv_obj.o(.constdata) for lv_obj_class
+    lv_table.o(.constdata) refers to lv_table.o(.text) for lv_table_constructor
+    lv_textarea.o(.text) refers to lv_obj_class.o(.text) for lv_obj_class_create_obj
+    lv_textarea.o(.text) refers to lv_label.o(.text) for lv_label_get_text
+    lv_textarea.o(.text) refers to lv_font.o(.text) for lv_font_get_glyph_width
+    lv_textarea.o(.text) refers to lv_obj_style.o(.text) for lv_obj_calculate_style_text_align
+    lv_textarea.o(.text) refers to lv_obj_pos.o(.text) for lv_obj_invalidate_area
+    lv_textarea.o(.text) refers to lv_anim.o(.text) for lv_anim_del
+    lv_textarea.o(.text) refers to lv_obj_scroll.o(.text) for lv_obj_get_scroll_top
+    lv_textarea.o(.text) refers to lv_textarea.o(.constdata) for lv_textarea_class
+    lv_textarea.o(.text) refers to lv_txt.o(.data) for _lv_txt_encoded_get_byte_id
+    lv_textarea.o(.text) refers to strlen.o(.text) for strlen
+    lv_textarea.o(.text) refers to lv_mem.o(.text) for lv_mem_buf_get
+    lv_textarea.o(.text) refers to lv_txt.o(.text) for _lv_txt_ins
+    lv_textarea.o(.text) refers to lv_event.o(.text) for lv_event_send
+    lv_textarea.o(.text) refers to strcmp.o(.text) for strcmp
+    lv_textarea.o(.text) refers to lv_textarea.o(.data) for ta_insert_replace
+    lv_textarea.o(.text) refers to strcpy.o(.text) for strcpy
+    lv_textarea.o(.text) refers to lv_obj_style_gen.o(.text) for lv_obj_set_style_min_width
+    lv_textarea.o(.text) refers to lv_obj_tree.o(.text) for lv_obj_get_parent
+    lv_textarea.o(.text) refers to lv_obj.o(.text) for lv_obj_add_flag
+    lv_textarea.o(.text) refers to lv_draw_rect.o(.text) for lv_draw_rect_dsc_init
+    lv_textarea.o(.text) refers to lv_obj_draw.o(.text) for lv_obj_init_draw_rect_dsc
+    lv_textarea.o(.text) refers to lv_draw_label.o(.text) for lv_draw_label_dsc_init
+    lv_textarea.o(.text) refers to lv_area.o(.text) for lv_area_move
+    lv_textarea.o(.text) refers to lv_indev.o(.text) for lv_indev_get_act
+    lv_textarea.o(.constdata) refers to lv_obj.o(.constdata) for lv_obj_class
+    lv_textarea.o(.constdata) refers to lv_textarea.o(.text) for lv_textarea_constructor
+    lv_port_disp_template.o(.text) refers to spi_base.o(.text) for ST7796_OpenWindow
+    lv_port_disp_template.o(.text) refers to lv_hal_disp.o(.text) for lv_disp_flush_ready
+    lv_port_disp_template.o(.text) refers to lv_port_disp_template.o(.bss) for buf_1
+    lv_port_disp_template.o(.text) refers to lv_port_disp_template.o(.data) for disp_flush_enabled
+    lv_port_indev_template.o(.text) refers to lv_hal_indev.o(.text) for lv_indev_drv_init
+    lv_port_indev_template.o(.text) refers to lv_hal_disp.o(.text) for lv_disp_get_default
+    lv_port_indev_template.o(.text) refers to lv_disp.o(.text) for lv_disp_get_scr_act
+    lv_port_indev_template.o(.text) refers to lv_img.o(.text) for lv_img_create
+    lv_port_indev_template.o(.text) refers to lv_indev.o(.text) for lv_indev_set_cursor
+    lv_port_indev_template.o(.text) refers to lv_port_indev_template.o(.data) for last_btn
+    lv_port_indev_template.o(.text) refers to lv_port_indev_template.o(.bss) for indev_drv
+    lv_port_indev_template.o(.text) refers to lv_port_indev_template.o(.constdata) for btn_points
+    ui_font_fontmainbig.o(.constdata) refers to ui_font_fontmainbig.o(.data) for cache
+    ui_font_fontmainbig.o(.constdata) refers to lv_font_fmt_txt.o(.text) for lv_font_get_glyph_dsc_fmt_txt
+    ui_font_fontmainmed.o(.constdata) refers to ui_font_fontmainmed.o(.data) for cache
+    ui_font_fontmainmed.o(.constdata) refers to lv_font_fmt_txt.o(.text) for lv_font_get_glyph_dsc_fmt_txt
+    ui_font_fontmainmin.o(.constdata) refers to ui_font_fontmainmin.o(.data) for cache
+    ui_font_fontmainmin.o(.constdata) refers to lv_font_fmt_txt.o(.text) for lv_font_get_glyph_dsc_fmt_txt
+    ui_font_fontmainmmin.o(.constdata) refers to ui_font_fontmainmmin.o(.data) for cache
+    ui_font_fontmainmmin.o(.constdata) refers to lv_font_fmt_txt.o(.text) for lv_font_get_glyph_dsc_fmt_txt
+    ui_font_fontscrmainmmmin.o(.constdata) refers to ui_font_fontscrmainmmmin.o(.data) for cache
+    ui_font_fontscrmainmmmin.o(.constdata) refers to lv_font_fmt_txt.o(.text) for lv_font_get_glyph_dsc_fmt_txt
+    ui.o(.text) refers to lv_hal_disp.o(.text) for lv_disp_get_default
+    ui.o(.text) refers to lv_color.o(.text) for lv_palette_main
+    ui.o(.text) refers to lv_theme_default.o(.text) for lv_theme_default_init
+    ui.o(.text) refers to lv_disp.o(.text) for lv_disp_set_theme
+    ui.o(.text) refers to ui_screenmain.o(.text) for ui_ScreenMain_screen_init
+    ui.o(.text) refers to lv_obj.o(.text) for lv_obj_create
+    ui.o(.text) refers to lv_font_montserrat_14.o(.constdata) for lv_font_montserrat_14
+    ui.o(.text) refers to ui.o(.data) for ui____initial_actions0
+    ui_helpers.o(.text) refers to lv_bar.o(.text) for lv_bar_set_value
+    ui_helpers.o(.text) refers to lv_obj_pos.o(.text) for lv_obj_set_x
+    ui_helpers.o(.text) refers to lv_dropdown.o(.text) for lv_dropdown_set_selected
+    ui_helpers.o(.text) refers to lv_img.o(.text) for lv_img_set_src
+    ui_helpers.o(.text) refers to lv_label.o(.text) for lv_label_set_text
+    ui_helpers.o(.text) refers to lv_roller.o(.text) for lv_roller_set_selected
+    ui_helpers.o(.text) refers to lv_disp.o(.text) for lv_scr_load_anim
+    ui_helpers.o(.text) refers to lv_obj_tree.o(.text) for lv_obj_del
+    ui_helpers.o(.text) refers to lv_arc.o(.text) for lv_arc_get_value
+    ui_helpers.o(.text) refers to lv_event.o(.text) for lv_event_send
+    ui_helpers.o(.text) refers to lv_keyboard.o(.text) for lv_keyboard_set_textarea
+    ui_helpers.o(.text) refers to lv_obj.o(.text) for lv_obj_has_flag
+    ui_helpers.o(.text) refers to lv_textarea.o(.text) for lv_textarea_cursor_up
+    ui_helpers.o(.text) refers to lv_obj_style_gen.o(.text) for lv_obj_set_style_opa
+    ui_helpers.o(.text) refers to lv_mem.o(.text) for lv_mem_free
+    ui_helpers.o(.text) refers to lv_obj_style.o(.text) for lv_obj_get_style_prop
+    ui_helpers.o(.text) refers to lv_printf.o(.text) for lv_snprintf
+    ui_helpers.o(.text) refers to lv_spinbox.o(.text) for lv_spinbox_increment
+    ui_screenmain.o(.text) refers to lv_obj.o(.text) for lv_obj_create
+    ui_screenmain.o(.text) refers to lv_obj_pos.o(.text) for lv_obj_set_width
+    ui_screenmain.o(.text) refers to lv_obj_style_gen.o(.text) for lv_obj_set_style_bg_color
+    ui_screenmain.o(.text) refers to ui.o(.data) for ui_ScreenMain
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry10a.o(.ARM.Collect$$$$0000000D) for __rt_final_cpp
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry11a.o(.ARM.Collect$$$$0000000F) for __rt_final_exit
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry7b.o(.ARM.Collect$$$$00000008) for _main_clock
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry8b.o(.ARM.Collect$$$$0000000A) for _main_cpp_init
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry9a.o(.ARM.Collect$$$$0000000B) for _main_init
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry5.o(.ARM.Collect$$$$00000004) for _main_scatterload
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry2.o(.ARM.Collect$$$$00000001) for _main_stk
+    uldiv.o(.text) refers to llushr.o(.text) for __aeabi_llsr
+    uldiv.o(.text) refers to llshl.o(.text) for __aeabi_llsl
+    printfb.o(i.__0fprintf$bare) refers to printfb.o(i._printf_core) for _printf_core
+    printfb.o(i.__0fprintf$bare) refers to main.o(.text) for fputc
+    printfb.o(i.__0printf$bare) refers to printfb.o(i._printf_core) for _printf_core
+    printfb.o(i.__0printf$bare) refers to main.o(.text) for fputc
+    printfb.o(i.__0printf$bare) refers to stdout.o(.data) for __stdout
+    printfb.o(i.__0snprintf$bare) refers to printfb.o(i._printf_core) for _printf_core
+    printfb.o(i.__0snprintf$bare) refers to printfb.o(i._snputc) for _snputc
+    printfb.o(i.__0sprintf$bare) refers to printfb.o(i._printf_core) for _printf_core
+    printfb.o(i.__0sprintf$bare) refers to printfb.o(i._sputc) for _sputc
+    printfb.o(i.__0vfprintf$bare) refers to printfb.o(i._printf_core) for _printf_core
+    printfb.o(i.__0vfprintf$bare) refers to main.o(.text) for fputc
+    printfb.o(i.__0vprintf$bare) refers to printfb.o(i._printf_core) for _printf_core
+    printfb.o(i.__0vprintf$bare) refers to main.o(.text) for fputc
+    printfb.o(i.__0vprintf$bare) refers to stdout.o(.data) for __stdout
+    printfb.o(i.__0vsnprintf$bare) refers to printfb.o(i._printf_core) for _printf_core
+    printfb.o(i.__0vsnprintf$bare) refers to printfb.o(i._snputc) for _snputc
+    printfb.o(i.__0vsprintf$bare) refers to printfb.o(i._printf_core) for _printf_core
+    printfb.o(i.__0vsprintf$bare) refers to printfb.o(i._sputc) for _sputc
+    printf0.o(i.__0fprintf$0) refers to printf0.o(i._printf_core) for _printf_core
+    printf0.o(i.__0fprintf$0) refers to main.o(.text) for fputc
+    printf0.o(i.__0printf$0) refers to printf0.o(i._printf_core) for _printf_core
+    printf0.o(i.__0printf$0) refers to main.o(.text) for fputc
+    printf0.o(i.__0printf$0) refers to stdout.o(.data) for __stdout
+    printf0.o(i.__0snprintf$0) refers to printf0.o(i._printf_core) for _printf_core
+    printf0.o(i.__0snprintf$0) refers to printf0.o(i._snputc) for _snputc
+    printf0.o(i.__0sprintf$0) refers to printf0.o(i._printf_core) for _printf_core
+    printf0.o(i.__0sprintf$0) refers to printf0.o(i._sputc) for _sputc
+    printf0.o(i.__0vfprintf$0) refers to printf0.o(i._printf_core) for _printf_core
+    printf0.o(i.__0vfprintf$0) refers to main.o(.text) for fputc
+    printf0.o(i.__0vprintf$0) refers to printf0.o(i._printf_core) for _printf_core
+    printf0.o(i.__0vprintf$0) refers to main.o(.text) for fputc
+    printf0.o(i.__0vprintf$0) refers to stdout.o(.data) for __stdout
+    printf0.o(i.__0vsnprintf$0) refers to printf0.o(i._printf_core) for _printf_core
+    printf0.o(i.__0vsnprintf$0) refers to printf0.o(i._snputc) for _snputc
+    printf0.o(i.__0vsprintf$0) refers to printf0.o(i._printf_core) for _printf_core
+    printf0.o(i.__0vsprintf$0) refers to printf0.o(i._sputc) for _sputc
+    printf1.o(i.__0fprintf$1) refers to printf1.o(i._printf_core) for _printf_core
+    printf1.o(i.__0fprintf$1) refers to main.o(.text) for fputc
+    printf1.o(i.__0printf$1) refers to printf1.o(i._printf_core) for _printf_core
+    printf1.o(i.__0printf$1) refers to main.o(.text) for fputc
+    printf1.o(i.__0printf$1) refers to stdout.o(.data) for __stdout
+    printf1.o(i.__0snprintf$1) refers to printf1.o(i._printf_core) for _printf_core
+    printf1.o(i.__0snprintf$1) refers to printf1.o(i._snputc) for _snputc
+    printf1.o(i.__0sprintf$1) refers to printf1.o(i._printf_core) for _printf_core
+    printf1.o(i.__0sprintf$1) refers to printf1.o(i._sputc) for _sputc
+    printf1.o(i.__0vfprintf$1) refers to printf1.o(i._printf_core) for _printf_core
+    printf1.o(i.__0vfprintf$1) refers to main.o(.text) for fputc
+    printf1.o(i.__0vprintf$1) refers to printf1.o(i._printf_core) for _printf_core
+    printf1.o(i.__0vprintf$1) refers to main.o(.text) for fputc
+    printf1.o(i.__0vprintf$1) refers to stdout.o(.data) for __stdout
+    printf1.o(i.__0vsnprintf$1) refers to printf1.o(i._printf_core) for _printf_core
+    printf1.o(i.__0vsnprintf$1) refers to printf1.o(i._snputc) for _snputc
+    printf1.o(i.__0vsprintf$1) refers to printf1.o(i._printf_core) for _printf_core
+    printf1.o(i.__0vsprintf$1) refers to printf1.o(i._sputc) for _sputc
+    printf1.o(i._printf_core) refers to uidiv.o(.text) for __aeabi_uidivmod
+    printf2.o(i.__0fprintf$2) refers to printf2.o(i._printf_core) for _printf_core
+    printf2.o(i.__0fprintf$2) refers to main.o(.text) for fputc
+    printf2.o(i.__0printf$2) refers to printf2.o(i._printf_core) for _printf_core
+    printf2.o(i.__0printf$2) refers to main.o(.text) for fputc
+    printf2.o(i.__0printf$2) refers to stdout.o(.data) for __stdout
+    printf2.o(i.__0snprintf$2) refers to printf2.o(i._printf_core) for _printf_core
+    printf2.o(i.__0snprintf$2) refers to printf2.o(i._snputc) for _snputc
+    printf2.o(i.__0sprintf$2) refers to printf2.o(i._printf_core) for _printf_core
+    printf2.o(i.__0sprintf$2) refers to printf2.o(i._sputc) for _sputc
+    printf2.o(i.__0vfprintf$2) refers to printf2.o(i._printf_core) for _printf_core
+    printf2.o(i.__0vfprintf$2) refers to main.o(.text) for fputc
+    printf2.o(i.__0vprintf$2) refers to printf2.o(i._printf_core) for _printf_core
+    printf2.o(i.__0vprintf$2) refers to main.o(.text) for fputc
+    printf2.o(i.__0vprintf$2) refers to stdout.o(.data) for __stdout
+    printf2.o(i.__0vsnprintf$2) refers to printf2.o(i._printf_core) for _printf_core
+    printf2.o(i.__0vsnprintf$2) refers to printf2.o(i._snputc) for _snputc
+    printf2.o(i.__0vsprintf$2) refers to printf2.o(i._printf_core) for _printf_core
+    printf2.o(i.__0vsprintf$2) refers to printf2.o(i._sputc) for _sputc
+    printf3.o(i.__0fprintf$3) refers to printf3.o(i._printf_core) for _printf_core
+    printf3.o(i.__0fprintf$3) refers to main.o(.text) for fputc
+    printf3.o(i.__0printf$3) refers to printf3.o(i._printf_core) for _printf_core
+    printf3.o(i.__0printf$3) refers to main.o(.text) for fputc
+    printf3.o(i.__0printf$3) refers to stdout.o(.data) for __stdout
+    printf3.o(i.__0snprintf$3) refers to printf3.o(i._printf_core) for _printf_core
+    printf3.o(i.__0snprintf$3) refers to printf3.o(i._snputc) for _snputc
+    printf3.o(i.__0sprintf$3) refers to printf3.o(i._printf_core) for _printf_core
+    printf3.o(i.__0sprintf$3) refers to printf3.o(i._sputc) for _sputc
+    printf3.o(i.__0vfprintf$3) refers to printf3.o(i._printf_core) for _printf_core
+    printf3.o(i.__0vfprintf$3) refers to main.o(.text) for fputc
+    printf3.o(i.__0vprintf$3) refers to printf3.o(i._printf_core) for _printf_core
+    printf3.o(i.__0vprintf$3) refers to main.o(.text) for fputc
+    printf3.o(i.__0vprintf$3) refers to stdout.o(.data) for __stdout
+    printf3.o(i.__0vsnprintf$3) refers to printf3.o(i._printf_core) for _printf_core
+    printf3.o(i.__0vsnprintf$3) refers to printf3.o(i._snputc) for _snputc
+    printf3.o(i.__0vsprintf$3) refers to printf3.o(i._printf_core) for _printf_core
+    printf3.o(i.__0vsprintf$3) refers to printf3.o(i._sputc) for _sputc
+    printf3.o(i._printf_core) refers to uidiv.o(.text) for __aeabi_uidivmod
+    printf4.o(i.__0fprintf$4) refers to printf4.o(i._printf_core) for _printf_core
+    printf4.o(i.__0fprintf$4) refers to main.o(.text) for fputc
+    printf4.o(i.__0printf$4) refers to printf4.o(i._printf_core) for _printf_core
+    printf4.o(i.__0printf$4) refers to main.o(.text) for fputc
+    printf4.o(i.__0printf$4) refers to stdout.o(.data) for __stdout
+    printf4.o(i.__0snprintf$4) refers to printf4.o(i._printf_core) for _printf_core
+    printf4.o(i.__0snprintf$4) refers to printf4.o(i._snputc) for _snputc
+    printf4.o(i.__0sprintf$4) refers to printf4.o(i._printf_core) for _printf_core
+    printf4.o(i.__0sprintf$4) refers to printf4.o(i._sputc) for _sputc
+    printf4.o(i.__0vfprintf$4) refers to printf4.o(i._printf_core) for _printf_core
+    printf4.o(i.__0vfprintf$4) refers to main.o(.text) for fputc
+    printf4.o(i.__0vprintf$4) refers to printf4.o(i._printf_core) for _printf_core
+    printf4.o(i.__0vprintf$4) refers to main.o(.text) for fputc
+    printf4.o(i.__0vprintf$4) refers to stdout.o(.data) for __stdout
+    printf4.o(i.__0vsnprintf$4) refers to printf4.o(i._printf_core) for _printf_core
+    printf4.o(i.__0vsnprintf$4) refers to printf4.o(i._snputc) for _snputc
+    printf4.o(i.__0vsprintf$4) refers to printf4.o(i._printf_core) for _printf_core
+    printf4.o(i.__0vsprintf$4) refers to printf4.o(i._sputc) for _sputc
+    printf4.o(i._printf_core) refers to uldiv.o(.text) for __aeabi_uldivmod
+    printf5.o(i.__0fprintf$5) refers to printf5.o(i._printf_core) for _printf_core
+    printf5.o(i.__0fprintf$5) refers to main.o(.text) for fputc
+    printf5.o(i.__0printf$5) refers to printf5.o(i._printf_core) for _printf_core
+    printf5.o(i.__0printf$5) refers to main.o(.text) for fputc
+    printf5.o(i.__0printf$5) refers to stdout.o(.data) for __stdout
+    printf5.o(i.__0snprintf$5) refers to printf5.o(i._printf_core) for _printf_core
+    printf5.o(i.__0snprintf$5) refers to printf5.o(i._snputc) for _snputc
+    printf5.o(i.__0sprintf$5) refers to printf5.o(i._printf_core) for _printf_core
+    printf5.o(i.__0sprintf$5) refers to printf5.o(i._sputc) for _sputc
+    printf5.o(i.__0vfprintf$5) refers to printf5.o(i._printf_core) for _printf_core
+    printf5.o(i.__0vfprintf$5) refers to main.o(.text) for fputc
+    printf5.o(i.__0vprintf$5) refers to printf5.o(i._printf_core) for _printf_core
+    printf5.o(i.__0vprintf$5) refers to main.o(.text) for fputc
+    printf5.o(i.__0vprintf$5) refers to stdout.o(.data) for __stdout
+    printf5.o(i.__0vsnprintf$5) refers to printf5.o(i._printf_core) for _printf_core
+    printf5.o(i.__0vsnprintf$5) refers to printf5.o(i._snputc) for _snputc
+    printf5.o(i.__0vsprintf$5) refers to printf5.o(i._printf_core) for _printf_core
+    printf5.o(i.__0vsprintf$5) refers to printf5.o(i._sputc) for _sputc
+    printf5.o(i._printf_core) refers to uldiv.o(.text) for __aeabi_uldivmod
+    printf6.o(i.__0fprintf$6) refers to printf6.o(i._printf_core) for _printf_core
+    printf6.o(i.__0fprintf$6) refers to main.o(.text) for fputc
+    printf6.o(i.__0printf$6) refers to printf6.o(i._printf_core) for _printf_core
+    printf6.o(i.__0printf$6) refers to main.o(.text) for fputc
+    printf6.o(i.__0printf$6) refers to stdout.o(.data) for __stdout
+    printf6.o(i.__0snprintf$6) refers to printf6.o(i._printf_core) for _printf_core
+    printf6.o(i.__0snprintf$6) refers to printf6.o(i._snputc) for _snputc
+    printf6.o(i.__0sprintf$6) refers to printf6.o(i._printf_core) for _printf_core
+    printf6.o(i.__0sprintf$6) refers to printf6.o(i._sputc) for _sputc
+    printf6.o(i.__0vfprintf$6) refers to printf6.o(i._printf_core) for _printf_core
+    printf6.o(i.__0vfprintf$6) refers to main.o(.text) for fputc
+    printf6.o(i.__0vprintf$6) refers to printf6.o(i._printf_core) for _printf_core
+    printf6.o(i.__0vprintf$6) refers to main.o(.text) for fputc
+    printf6.o(i.__0vprintf$6) refers to stdout.o(.data) for __stdout
+    printf6.o(i.__0vsnprintf$6) refers to printf6.o(i._printf_core) for _printf_core
+    printf6.o(i.__0vsnprintf$6) refers to printf6.o(i._snputc) for _snputc
+    printf6.o(i.__0vsprintf$6) refers to printf6.o(i._printf_core) for _printf_core
+    printf6.o(i.__0vsprintf$6) refers to printf6.o(i._sputc) for _sputc
+    printf6.o(i._printf_core) refers to printf6.o(i._printf_pre_padding) for _printf_pre_padding
+    printf6.o(i._printf_core) refers to uidiv.o(.text) for __aeabi_uidivmod
+    printf6.o(i._printf_core) refers to printf6.o(i._printf_post_padding) for _printf_post_padding
+    printf7.o(i.__0fprintf$7) refers to printf7.o(i._printf_core) for _printf_core
+    printf7.o(i.__0fprintf$7) refers to main.o(.text) for fputc
+    printf7.o(i.__0printf$7) refers to printf7.o(i._printf_core) for _printf_core
+    printf7.o(i.__0printf$7) refers to main.o(.text) for fputc
+    printf7.o(i.__0printf$7) refers to stdout.o(.data) for __stdout
+    printf7.o(i.__0snprintf$7) refers to printf7.o(i._printf_core) for _printf_core
+    printf7.o(i.__0snprintf$7) refers to printf7.o(i._snputc) for _snputc
+    printf7.o(i.__0sprintf$7) refers to printf7.o(i._printf_core) for _printf_core
+    printf7.o(i.__0sprintf$7) refers to printf7.o(i._sputc) for _sputc
+    printf7.o(i.__0vfprintf$7) refers to printf7.o(i._printf_core) for _printf_core
+    printf7.o(i.__0vfprintf$7) refers to main.o(.text) for fputc
+    printf7.o(i.__0vprintf$7) refers to printf7.o(i._printf_core) for _printf_core
+    printf7.o(i.__0vprintf$7) refers to main.o(.text) for fputc
+    printf7.o(i.__0vprintf$7) refers to stdout.o(.data) for __stdout
+    printf7.o(i.__0vsnprintf$7) refers to printf7.o(i._printf_core) for _printf_core
+    printf7.o(i.__0vsnprintf$7) refers to printf7.o(i._snputc) for _snputc
+    printf7.o(i.__0vsprintf$7) refers to printf7.o(i._printf_core) for _printf_core
+    printf7.o(i.__0vsprintf$7) refers to printf7.o(i._sputc) for _sputc
+    printf7.o(i._printf_core) refers to printf7.o(i._printf_pre_padding) for _printf_pre_padding
+    printf7.o(i._printf_core) refers to uldiv.o(.text) for __aeabi_uldivmod
+    printf7.o(i._printf_core) refers to printf7.o(i._printf_post_padding) for _printf_post_padding
+    printf8.o(i.__0fprintf$8) refers to printf8.o(i._printf_core) for _printf_core
+    printf8.o(i.__0fprintf$8) refers to main.o(.text) for fputc
+    printf8.o(i.__0printf$8) refers to printf8.o(i._printf_core) for _printf_core
+    printf8.o(i.__0printf$8) refers to main.o(.text) for fputc
+    printf8.o(i.__0printf$8) refers to stdout.o(.data) for __stdout
+    printf8.o(i.__0snprintf$8) refers to printf8.o(i._printf_core) for _printf_core
+    printf8.o(i.__0snprintf$8) refers to printf8.o(i._snputc) for _snputc
+    printf8.o(i.__0sprintf$8) refers to printf8.o(i._printf_core) for _printf_core
+    printf8.o(i.__0sprintf$8) refers to printf8.o(i._sputc) for _sputc
+    printf8.o(i.__0vfprintf$8) refers to printf8.o(i._printf_core) for _printf_core
+    printf8.o(i.__0vfprintf$8) refers to main.o(.text) for fputc
+    printf8.o(i.__0vprintf$8) refers to printf8.o(i._printf_core) for _printf_core
+    printf8.o(i.__0vprintf$8) refers to main.o(.text) for fputc
+    printf8.o(i.__0vprintf$8) refers to stdout.o(.data) for __stdout
+    printf8.o(i.__0vsnprintf$8) refers to printf8.o(i._printf_core) for _printf_core
+    printf8.o(i.__0vsnprintf$8) refers to printf8.o(i._snputc) for _snputc
+    printf8.o(i.__0vsprintf$8) refers to printf8.o(i._printf_core) for _printf_core
+    printf8.o(i.__0vsprintf$8) refers to printf8.o(i._sputc) for _sputc
+    printf8.o(i._printf_core) refers to printf8.o(i._printf_pre_padding) for _printf_pre_padding
+    printf8.o(i._printf_core) refers to uldiv.o(.text) for __aeabi_uldivmod
+    printf8.o(i._printf_core) refers to printf8.o(i._printf_post_padding) for _printf_post_padding
+    printfa.o(i.__0fprintf) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i.__0fprintf) refers to printfa.o(i._printf_core) for _printf_core
+    printfa.o(i.__0fprintf) refers to main.o(.text) for fputc
+    printfa.o(i.__0printf) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i.__0printf) refers to printfa.o(i._printf_core) for _printf_core
+    printfa.o(i.__0printf) refers to main.o(.text) for fputc
+    printfa.o(i.__0printf) refers to stdout.o(.data) for __stdout
+    printfa.o(i.__0snprintf) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i.__0snprintf) refers to printfa.o(i._printf_core) for _printf_core
+    printfa.o(i.__0snprintf) refers to printfa.o(i._snputc) for _snputc
+    printfa.o(i.__0sprintf) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i.__0sprintf) refers to printfa.o(i._printf_core) for _printf_core
+    printfa.o(i.__0sprintf) refers to printfa.o(i._sputc) for _sputc
+    printfa.o(i.__0vfprintf) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i.__0vfprintf) refers to printfa.o(i._printf_core) for _printf_core
+    printfa.o(i.__0vfprintf) refers to main.o(.text) for fputc
+    printfa.o(i.__0vprintf) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i.__0vprintf) refers to printfa.o(i._printf_core) for _printf_core
+    printfa.o(i.__0vprintf) refers to main.o(.text) for fputc
+    printfa.o(i.__0vprintf) refers to stdout.o(.data) for __stdout
+    printfa.o(i.__0vsnprintf) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i.__0vsnprintf) refers to printfa.o(i._printf_core) for _printf_core
+    printfa.o(i.__0vsnprintf) refers to printfa.o(i._snputc) for _snputc
+    printfa.o(i.__0vsprintf) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i.__0vsprintf) refers to printfa.o(i._printf_core) for _printf_core
+    printfa.o(i.__0vsprintf) refers to printfa.o(i._sputc) for _sputc
+    printfa.o(i._fp_digits) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i._fp_digits) refers to dmul.o(.text) for __aeabi_dmul
+    printfa.o(i._fp_digits) refers to ddiv.o(.text) for __aeabi_ddiv
+    printfa.o(i._fp_digits) refers to cdrcmple.o(.text) for __aeabi_cdrcmple
+    printfa.o(i._fp_digits) refers to dadd.o(.text) for __aeabi_dadd
+    printfa.o(i._fp_digits) refers to dfixul.o(.text) for __aeabi_d2ulz
+    printfa.o(i._fp_digits) refers to uldiv.o(.text) for __aeabi_uldivmod
+    printfa.o(i._printf_core) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i._printf_core) refers to printfa.o(i._printf_pre_padding) for _printf_pre_padding
+    printfa.o(i._printf_core) refers to uldiv.o(.text) for __aeabi_uldivmod
+    printfa.o(i._printf_core) refers to printfa.o(i._printf_post_padding) for _printf_post_padding
+    printfa.o(i._printf_core) refers to printfa.o(i._fp_digits) for _fp_digits
+    printfa.o(i._printf_core) refers to uidiv.o(.text) for __aeabi_uidivmod
+    printfa.o(i._printf_post_padding) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i._printf_pre_padding) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i._snputc) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i._sputc) refers (Special) to iusefp.o(.text) for __I$use$fp
+    fmul.o(.text) refers (Special) to iusefp.o(.text) for __I$use$fp
+    fdiv.o(.text) refers (Special) to iusefp.o(.text) for __I$use$fp
+    fdiv.o(.text) refers to fepilogue.o(.text) for _float_round
+    ffltui.o(.text) refers (Special) to iusefp.o(.text) for __I$use$fp
+    ffltui.o(.text) refers to fepilogue.o(.text) for _float_epilogue
+    ffixui.o(.text) refers (Special) to iusefp.o(.text) for __I$use$fp
+    f2d.o(.text) refers (Special) to iusefp.o(.text) for __I$use$fp
+    cfrcmple.o(.text) refers (Special) to iusefp.o(.text) for __I$use$fp
+    entry2.o(.ARM.Collect$$$$00000001) refers to entry2.o(.ARM.Collect$$$$00002712) for __lit__00000000
+    entry2.o(.ARM.Collect$$$$00002712) refers to startup_mh2203.o(STACK) for __initial_sp
+    entry2.o(__vectab_stack_and_reset_area) refers to startup_mh2203.o(STACK) for __initial_sp
+    entry2.o(__vectab_stack_and_reset_area) refers to entry.o(.ARM.Collect$$$$00000000) for __main
+    entry5.o(.ARM.Collect$$$$00000004) refers to init.o(.text) for __scatterload
+    entry9a.o(.ARM.Collect$$$$0000000B) refers to main.o(.text) for main
+    entry9b.o(.ARM.Collect$$$$0000000C) refers to main.o(.text) for main
+    dadd.o(.text) refers to llshl.o(.text) for __aeabi_llsl
+    dadd.o(.text) refers to llsshr.o(.text) for __aeabi_lasr
+    dadd.o(.text) refers to depilogue.o(.text) for _double_epilogue
+    dmul.o(.text) refers to depilogue.o(.text) for _double_epilogue
+    ddiv.o(.text) refers to depilogue.o(.text) for _double_round
+    dfixul.o(.text) refers to llushr.o(.text) for __aeabi_llsr
+    dfixul.o(.text) refers to llshl.o(.text) for __aeabi_llsl
+    init.o(.text) refers to entry5.o(.ARM.Collect$$$$00000004) for __main_after_scatterload
+    depilogue.o(.text) refers to llshl.o(.text) for __aeabi_llsl
+    depilogue.o(.text) refers to llushr.o(.text) for __aeabi_llsr
+
+
+==============================================================================
+
+Removing Unused input sections from the image.
+
+    Removing system_mh2203.o(.data), (16 bytes).
+    Removing user_led.o(.text), (3624 bytes).
+    Removing user_led.o(.data), (2 bytes).
+    Removing core_cm3.o(.emb_text), (32 bytes).
+    Removing startup_mh2203.o(HEAP), (2560 bytes).
+    Removing lv_disp.o(.text), (1936 bytes).
+    Removing lv_event.o(.text), (2038 bytes).
+    Removing lv_event.o(.data), (8 bytes).
+    Removing lv_group.o(.text), (1816 bytes).
+    Removing lv_group.o(.data), (4 bytes).
+    Removing lv_indev.o(.text), (5052 bytes).
+    Removing lv_indev.o(.data), (9 bytes).
+    Removing lv_indev_scroll.o(.text), (3686 bytes).
+    Removing lv_obj.o(.text), (4662 bytes).
+    Removing lv_obj.o(.constdata), (28 bytes).
+    Removing lv_obj.o(.data), (8 bytes).
+    Removing lv_obj_class.o(.text), (554 bytes).
+    Removing lv_obj_draw.o(.text), (2546 bytes).
+    Removing lv_obj_pos.o(.text), (7912 bytes).
+    Removing lv_obj_pos.o(.constdata), (8 bytes).
+    Removing lv_obj_pos.o(.data), (5 bytes).
+    Removing lv_obj_scroll.o(.text), (5528 bytes).
+    Removing lv_obj_style.o(.text), (5104 bytes).
+    Removing lv_obj_style.o(.data), (1 bytes).
+    Removing lv_obj_style_gen.o(.text), (2120 bytes).
+    Removing lv_obj_tree.o(.text), (1638 bytes).
+    Removing lv_refr.o(.text), (5660 bytes).
+    Removing lv_refr.o(.data), (8 bytes).
+    Removing lv_theme.o(.text), (256 bytes).
+    Removing lv_draw_sw.o(.text), (284 bytes).
+    Removing lv_draw_sw_arc.o(.text), (3498 bytes).
+    Removing lv_draw_sw_blend.o(.text), (4374 bytes).
+    Removing lv_draw_sw_gradient.o(.text), (1404 bytes).
+    Removing lv_draw_sw_gradient.o(.data), (9 bytes).
+    Removing lv_draw_sw_img.o(.text), (1558 bytes).
+    Removing lv_draw_sw_layer.o(.text), (572 bytes).
+    Removing lv_draw_sw_letter.o(.text), (1304 bytes).
+    Removing lv_draw_sw_letter.o(.bss), (256 bytes).
+    Removing lv_draw_sw_letter.o(.constdata), (286 bytes).
+    Removing lv_draw_sw_letter.o(.data), (8 bytes).
+    Removing lv_draw_sw_line.o(.text), (2552 bytes).
+    Removing lv_draw_sw_line.o(.constdata), (33 bytes).
+    Removing lv_draw_sw_polygon.o(.text), (912 bytes).
+    Removing lv_draw_sw_polygon.o(.constdata), (8 bytes).
+    Removing lv_draw_sw_rect.o(.text), (8276 bytes).
+    Removing lv_draw_sw_transform.o(.text), (2178 bytes).
+    Removing lv_draw.o(.text), (18 bytes).
+    Removing lv_draw_arc.o(.text), (1246 bytes).
+    Removing lv_draw_img.o(.text), (1228 bytes).
+    Removing lv_draw_label.o(.text), (2188 bytes).
+    Removing lv_draw_layer.o(.text), (238 bytes).
+    Removing lv_draw_line.o(.text), (146 bytes).
+    Removing lv_draw_mask.o(.text), (7584 bytes).
+    Removing lv_draw_rect.o(.text), (284 bytes).
+    Removing lv_draw_transform.o(.text), (66 bytes).
+    Removing lv_draw_triangle.o(.text), (56 bytes).
+    Removing lv_img_buf.o(.text), (2482 bytes).
+    Removing lv_img_cache.o(.text), (100 bytes).
+    Removing lv_img_decoder.o(.text), (2804 bytes).
+    Removing lv_flex.o(.text), (3852 bytes).
+    Removing lv_flex.o(.data), (12 bytes).
+    Removing lv_grid.o(.text), (3884 bytes).
+    Removing lv_grid.o(.data), (22 bytes).
+    Removing qrcodegen.o(.text), (5900 bytes).
+    Removing qrcodegen.o(.constdata), (392 bytes).
+    Removing qrcodegen.o(.conststring), (46 bytes).
+    Removing qrcodegen.o(.data), (4 bytes).
+    Removing lv_theme_basic.o(.text), (2716 bytes).
+    Removing lv_theme_basic.o(.bss), (36 bytes).
+    Removing lv_theme_basic.o(.data), (5 bytes).
+    Removing lv_theme_default.o(.text), (12976 bytes).
+    Removing lv_theme_default.o(.bss), (76 bytes).
+    Removing lv_theme_default.o(.constdata), (22 bytes).
+    Removing lv_theme_default.o(.data), (32 bytes).
+    Removing lv_theme_mono.o(.text), (4012 bytes).
+    Removing lv_theme_mono.o(.bss), (36 bytes).
+    Removing lv_theme_mono.o(.data), (5 bytes).
+    Removing lv_animimg.o(.text), (288 bytes).
+    Removing lv_animimg.o(.constdata), (28 bytes).
+    Removing lv_calendar.o(.text), (1556 bytes).
+    Removing lv_calendar.o(.constdata), (28 bytes).
+    Removing lv_calendar.o(.conststring), (27 bytes).
+    Removing lv_calendar.o(.data), (28 bytes).
+    Removing lv_calendar_header_arrow.o(.text), (544 bytes).
+    Removing lv_calendar_header_arrow.o(.constdata), (28 bytes).
+    Removing lv_calendar_header_arrow.o(.conststring), (105 bytes).
+    Removing lv_calendar_header_arrow.o(.data), (48 bytes).
+    Removing lv_calendar_header_dropdown.o(.text), (408 bytes).
+    Removing lv_calendar_header_dropdown.o(.constdata), (28 bytes).
+    Removing lv_calendar_header_dropdown.o(.conststring), (651 bytes).
+    Removing lv_calendar_header_dropdown.o(.data), (8 bytes).
+    Removing lv_chart.o(.text), (10750 bytes).
+    Removing lv_chart.o(.constdata), (28 bytes).
+    Removing lv_colorwheel.o(.text), (3698 bytes).
+    Removing lv_colorwheel.o(.constdata), (28 bytes).
+    Removing lv_colorwheel.o(.data), (10 bytes).
+    Removing lv_imgbtn.o(.text), (1420 bytes).
+    Removing lv_imgbtn.o(.constdata), (28 bytes).
+    Removing lv_keyboard.o(.text), (1060 bytes).
+    Removing lv_keyboard.o(.constdata), (914 bytes).
+    Removing lv_keyboard.o(.conststring), (412 bytes).
+    Removing lv_keyboard.o(.data), (72 bytes).
+    Removing lv_led.o(.text), (1164 bytes).
+    Removing lv_led.o(.constdata), (28 bytes).
+    Removing lv_list.o(.text), (284 bytes).
+    Removing lv_list.o(.constdata), (84 bytes).
+    Removing lv_menu.o(.text), (2520 bytes).
+    Removing lv_menu.o(.constdata), (252 bytes).
+    Removing lv_meter.o(.text), (4202 bytes).
+    Removing lv_meter.o(.constdata), (28 bytes).
+    Removing lv_msgbox.o(.text), (972 bytes).
+    Removing lv_msgbox.o(.constdata), (84 bytes).
+    Removing lv_span.o(.text), (4728 bytes).
+    Removing lv_span.o(.bss), (1284 bytes).
+    Removing lv_span.o(.constdata), (28 bytes).
+    Removing lv_spinbox.o(.text), (1684 bytes).
+    Removing lv_spinbox.o(.constdata), (28 bytes).
+    Removing lv_spinner.o(.text), (248 bytes).
+    Removing lv_spinner.o(.constdata), (28 bytes).
+    Removing lv_spinner.o(.data), (8 bytes).
+    Removing lv_tabview.o(.text), (1660 bytes).
+    Removing lv_tabview.o(.constdata), (28 bytes).
+    Removing lv_tabview.o(.data), (4 bytes).
+    Removing lv_tileview.o(.text), (700 bytes).
+    Removing lv_tileview.o(.constdata), (56 bytes).
+    Removing lv_tileview.o(.data), (12 bytes).
+    Removing lv_win.o(.text), (320 bytes).
+    Removing lv_win.o(.constdata), (28 bytes).
+    Removing lv_win.o(.data), (2 bytes).
+    Removing lv_extra.o(.text), (12 bytes).
+    Removing lv_font.o(.text), (282 bytes).
+    Removing lv_font_fmt_txt.o(.text), (992 bytes).
+    Removing lv_font_loader.o(.text), (2680 bytes).
+    Removing lv_font_montserrat_14.o(.constdata), (13636 bytes).
+    Removing lv_font_montserrat_14.o(.data), (8 bytes).
+    Removing lv_font_montserrat_28.o(.constdata), (37288 bytes).
+    Removing lv_font_montserrat_28.o(.data), (8 bytes).
+    Removing lv_hal_disp.o(.text), (2708 bytes).
+    Removing lv_hal_disp.o(.data), (13 bytes).
+    Removing lv_hal_indev.o(.text), (460 bytes).
+    Removing lv_hal_tick.o(.text), (76 bytes).
+    Removing lv_hal_tick.o(.data), (5 bytes).
+    Removing lv_anim.o(.text), (1636 bytes).
+    Removing lv_anim.o(.data), (12 bytes).
+    Removing lv_anim_timeline.o(.text), (668 bytes).
+    Removing lv_area.o(.text), (3088 bytes).
+    Removing lv_area.o(.data), (12 bytes).
+    Removing lv_async.o(.text), (172 bytes).
+    Removing lv_color.o(.text), (1296 bytes).
+    Removing lv_color.o(.constdata), (380 bytes).
+    Removing lv_fs.o(.text), (1724 bytes).
+    Removing lv_gc.o(.text), (220 bytes).
+    Removing lv_gc.o(.bss), (508 bytes).
+    Removing lv_gc.o(.data), (24 bytes).
+    Removing lv_ll.o(.text), (834 bytes).
+    Removing lv_lru.o(.text), (1036 bytes).
+    Removing lv_math.o(.text), (612 bytes).
+    Removing lv_math.o(.constdata), (182 bytes).
+    Removing lv_math.o(.data), (4 bytes).
+    Removing lv_mem.o(.text), (1770 bytes).
+    Removing lv_mem.o(.bss), (20480 bytes).
+    Removing lv_mem.o(.data), (16 bytes).
+    Removing lv_printf.o(.text), (2408 bytes).
+    Removing lv_style.o(.text), (1708 bytes).
+    Removing lv_style.o(.constdata), (120 bytes).
+    Removing lv_style.o(.data), (6 bytes).
+    Removing lv_style_gen.o(.text), (1760 bytes).
+    Removing lv_timer.o(.text), (672 bytes).
+    Removing lv_timer.o(.data), (20 bytes).
+    Removing lv_tlsf.o(.text), (3504 bytes).
+    Removing lv_txt.o(.text), (2276 bytes).
+    Removing lv_txt.o(.data), (32 bytes).
+    Removing lv_utils.o(.text), (84 bytes).
+    Removing lv_arc.o(.text), (5146 bytes).
+    Removing lv_arc.o(.constdata), (28 bytes).
+    Removing lv_bar.o(.text), (2792 bytes).
+    Removing lv_bar.o(.constdata), (28 bytes).
+    Removing lv_btn.o(.text), (60 bytes).
+    Removing lv_btn.o(.constdata), (28 bytes).
+    Removing lv_btnmatrix.o(.text), (5464 bytes).
+    Removing lv_btnmatrix.o(.constdata), (28 bytes).
+    Removing lv_btnmatrix.o(.conststring), (45 bytes).
+    Removing lv_btnmatrix.o(.data), (28 bytes).
+    Removing lv_canvas.o(.text), (4212 bytes).
+    Removing lv_canvas.o(.constdata), (28 bytes).
+    Removing lv_checkbox.o(.text), (1364 bytes).
+    Removing lv_checkbox.o(.constdata), (28 bytes).
+    Removing lv_dropdown.o(.text), (5000 bytes).
+    Removing lv_dropdown.o(.constdata), (56 bytes).
+    Removing lv_img.o(.text), (3768 bytes).
+    Removing lv_img.o(.constdata), (28 bytes).
+    Removing lv_label.o(.text), (5736 bytes).
+    Removing lv_label.o(.constdata), (28 bytes).
+    Removing lv_line.o(.text), (644 bytes).
+    Removing lv_line.o(.constdata), (28 bytes).
+    Removing lv_roller.o(.text), (3568 bytes).
+    Removing lv_roller.o(.constdata), (56 bytes).
+    Removing lv_slider.o(.text), (3010 bytes).
+    Removing lv_slider.o(.constdata), (28 bytes).
+    Removing lv_switch.o(.text), (1130 bytes).
+    Removing lv_switch.o(.constdata), (28 bytes).
+    Removing lv_table.o(.text), (5904 bytes).
+    Removing lv_table.o(.constdata), (28 bytes).
+    Removing lv_textarea.o(.text), (5838 bytes).
+    Removing lv_textarea.o(.constdata), (28 bytes).
+    Removing lv_textarea.o(.data), (4 bytes).
+    Removing lv_port_disp_template.o(.text), (208 bytes).
+    Removing lv_port_disp_template.o(.bss), (25708 bytes).
+    Removing lv_port_disp_template.o(.data), (8 bytes).
+    Removing lv_port_indev_template.o(.text), (584 bytes).
+    Removing lv_port_indev_template.o(.bss), (32 bytes).
+    Removing lv_port_indev_template.o(.constdata), (8 bytes).
+    Removing lv_port_indev_template.o(.data), (37 bytes).
+    Removing ui_font_fontmainbig.o(.constdata), (107884 bytes).
+    Removing ui_font_fontmainbig.o(.data), (8 bytes).
+    Removing ui_font_fontmainmed.o(.constdata), (17404 bytes).
+    Removing ui_font_fontmainmed.o(.data), (8 bytes).
+    Removing ui_font_fontmainmin.o(.constdata), (13756 bytes).
+    Removing ui_font_fontmainmin.o(.data), (8 bytes).
+    Removing ui_font_fontmainmmin.o(.constdata), (9456 bytes).
+    Removing ui_font_fontmainmmin.o(.data), (8 bytes).
+    Removing ui_font_fontscrmainmmmin.o(.constdata), (6976 bytes).
+    Removing ui_font_fontscrmainmmmin.o(.data), (8 bytes).
+    Removing ui_img_img_pumpredarrow_png.o(.constdata), (148 bytes).
+    Removing ui.o(.text), (88 bytes).
+    Removing ui.o(.data), (92 bytes).
+    Removing ui_helpers.o(.text), (1164 bytes).
+    Removing ui_screenmain.o(.text), (312 bytes).
+    Removing fmul.o(.text), (100 bytes).
+    Removing ffixui.o(.text), (40 bytes).
+    Removing cfrcmple.o(.text), (20 bytes).
+
+231 unused section(s) (total 523146 bytes) removed from the image.

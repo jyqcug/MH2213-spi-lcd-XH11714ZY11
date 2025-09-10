@@ -1,0 +1,23 @@
+{
+	"folders": [
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"files.associations": {
+			"*.bin": "code-text-binary",
+			"flash_test.h": "c",
+			"mh2203.h": "c",
+			"delay.h": "c",
+			"flash_info.h": "c",
+			"qspi_lcd.h": "c",
+			"w25qxx.h": "c",
+			"malloc.h": "c",
+			"tim3.h": "c",
+			"qspi_conf.h": "c",
+			"tim2.h": "c",
+			"ui.h": "c"
+		}
+	}
+}
