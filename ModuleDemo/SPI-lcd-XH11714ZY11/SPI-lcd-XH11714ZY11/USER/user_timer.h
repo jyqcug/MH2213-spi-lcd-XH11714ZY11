@@ -15,7 +15,7 @@ extern u8 seconds ;
 //D0~D5=PAWBGR~~~
 void TIM10_Configuration(void);
 void TIM2_Configuration(void);
-void remoterDec(void);//增加遥控器解析
+void remoterDec(void);//增加遥控器解析，并在定时中添加解码
 
 
 
